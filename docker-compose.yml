@@ -1,0 +1,104 @@
+name: brokershield-homelab
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: brokershield-postgres
+    restart: unless-stopped
+    env_file:
+      - path: ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/.env
+        required: false
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-brokershield}
+      POSTGRES_USER: ${POSTGRES_USER:-brokershield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .config/brokershield/.env}
+    volumes:
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/postgres:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-brokershield} -d ${POSTGRES_DB:-brokershield}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - brokershield_net
+
+  # Optional bundled mail server container:
+  # Run with: docker compose --env-file ~/.config/brokershield/.env --profile mailserver up -d
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: brokershield-mailserver
+    profiles: ["mailserver"]
+    hostname: ${MAILSERVER_HOSTNAME:-mail.privacy.home.arpa}
+    restart: unless-stopped
+    env_file:
+      - ./mailserver/mailserver.env
+      - path: ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/mailserver.env
+        required: false
+    environment:
+      OVERRIDE_HOSTNAME: ${MAILSERVER_HOSTNAME:-mail.privacy.home.arpa}
+    ports:
+      - "25:25"
+      - "465:465"
+      - "587:587"
+      - "993:993"
+    volumes:
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/mailserver/data:/var/mail/
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/mailserver/state:/var/mail-state/
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/mailserver/logs:/var/log/mail/
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/mailserver/config:/tmp/docker-mailserver/
+      - /etc/localtime:/etc/localtime:ro
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD-SHELL", "ss --listening --tcp | grep -P 'LISTEN.+:smtp' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - brokershield_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: brokershield-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-brokershield}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-brokershield}
+      FERNET_KEY: ${FERNET_KEY:?Generate with python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"}
+      BROKERSHIELD_CONFIG_DIR: /config
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      DEFAULT_MAIL_MODE: ${DEFAULT_MAIL_MODE:-provider}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${BROKERSHIELD_CONFIG_DIR:-~/.config/brokershield}:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    networks:
+      - brokershield_net
+
+  frontend:
+    build:
+      context: ./frontend-angular
+      dockerfile: Dockerfile
+    container_name: brokershield-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    networks:
+      - brokershield_net
+
+networks:
+  brokershield_net:
+    driver: bridge
