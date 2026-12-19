@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div>
+    <h2>Data Brokers ({{ state.brokers().length }})</h2>
+    <p class="page-subtitle">Manage the catalog of people-search sites, marketing compilers, and identity graphs.</p>
+  </div>
+  @if (state.currentUser()?.role === 'admin') {
+    <div class="actions">
+      <button class="btn-primary" type="button" (click)="openAddModal()">Add</button>
+    </div>
+  }
+</div>
+
+@if (state.currentUser()?.role === 'admin') {
+  <div class="panel sync-row">
+    <input
+      [(ngModel)]="syncUrl"
+      [placeholder]="state.githubSyncUrl() || 'https://raw.githubusercontent.com/owner/repo/main/brokers.json'"
+      class="sync-input"
+    />
+    <button class="btn-primary" type="button" (click)="syncBrokers()">Sync GitHub JSON</button>
+  </div>
+}
+
+<div class="panel">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Broker</th>
+          <th>Privacy Email</th>
+          <th>Category</th>
+          @if (state.currentUser()?.role === 'admin') {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of state.brokers(); track b.id) {
+          <tr>
+            <td>
+              <div class="broker-name">{{ b.name }}</div>
+              <a [href]="b.optOutUrl" target="_blank" rel="noopener noreferrer" class="muted">Opt-out portal</a>
+            </td>
+            <td><code>{{ b.privacyEmail }}</code></td>
+            <td>{{ b.category }}</td>
+            @if (state.currentUser()?.role === 'admin') {
+              <td><button class="btn-sm btn-danger" type="button" (click)="deleteBroker(b.id)">Delete</button></td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (showAddModal()) {
+  <div class="modal-backdrop" (click)="!saving() && closeAddModal()">
+    <div class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="add-broker-title" (click)="$event.stopPropagation()">
+      <div class="page-header modal-header">
+        <div>
+          <h3 id="add-broker-title" class="modal-title">Add Custom Broker</h3>
+          <div class="muted">Add a data broker for statutory deletion tracking.</div>
+        </div>
+        <button class="btn-sm" type="button" (click)="closeAddModal()" [disabled]="saving()">Close</button>
+      </div>
+
+      <form (ngSubmit)="addBroker()" class="form-grid">
+        <label class="field full">Broker Name
+          <input [(ngModel)]="newBroker.name" name="brokerName" placeholder="Example Data Corp" required />
+        </label>
+        <label class="field full">Privacy Email
+          <input [(ngModel)]="newBroker.privacyEmail" name="brokerEmail" type="email" placeholder="privacy&#64;broker.com" required />
+        </label>
+        <label class="field full">Opt-Out URL (HTTPS)
+          <input [(ngModel)]="newBroker.optOutUrl" name="brokerOptOut" type="url" placeholder="https://broker.com/optout" required />
+        </label>
+        <label class="field full">Category
+          <select [(ngModel)]="newBroker.category" name="brokerCategory">
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </label>
+        <div class="full modal-actions">
+          <button type="button" (click)="closeAddModal()" [disabled]="saving()">Cancel</button>
+          <button class="btn-primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Adding...' : 'Add Broker' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

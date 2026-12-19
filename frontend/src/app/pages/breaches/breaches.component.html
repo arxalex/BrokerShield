@@ -1,0 +1,297 @@
+<div class="page-header">
+  <div>
+    <h2>Breach Monitor</h2>
+    <p class="page-subtitle">Multi-source breach intelligence, global catalog, and offline PII checks.</p>
+  </div>
+  <div class="actions">
+    <button (click)="exportCsv()" [disabled]="filteredBreaches().length === 0">Export CSV</button>
+    <button class="btn-primary" (click)="scanProfileBreaches()" [disabled]="checkingBreach()">
+      {{ checkingBreach() ? 'Scanning Profile...' : 'Scan My Profile' }}
+    </button>
+  </div>
+</div>
+
+<div class="segmented" role="tablist">
+  <button [class.active]="breachTab() === 'monitor'" (click)="breachTab.set('monitor')">Monitor</button>
+  <button [class.active]="breachTab() === 'catalog'" (click)="switchToCatalog()">Global Catalog</button>
+  <button [class.active]="breachTab() === 'local'" (click)="breachTab.set('local')">Local Check</button>
+</div>
+
+@if (breachTab() === 'monitor') {
+  <div class="panel">
+    <div class="search-row">
+      <input
+        [(ngModel)]="breachQuery"
+        name="breachQuery"
+        placeholder="Check email, name, alias, phone, or IPv4..."
+        class="search-input"
+        (keyup.enter)="checkBreachManual()"
+      />
+      <select [(ngModel)]="breachQueryType" name="breachQueryType">
+        <option value="auto">Auto-detect</option>
+        <option value="email">Email</option>
+        <option value="alias">Username / Alias</option>
+        <option value="name">Full Name</option>
+        <option value="phone">Phone</option>
+        <option value="ip">IPv4</option>
+      </select>
+      <button class="btn-primary" (click)="checkBreachManual()" [disabled]="checkingBreach() || !breachQuery.trim()">
+        {{ checkingBreach() ? 'Checking...' : 'Check Exposure' }}
+      </button>
+    </div>
+    <div class="muted helper-line">
+      Profile scans check your email, name, aliases (including alternate emails), phones, and IPv4 addresses via XposedOrNot, LeakCheck, and Hudson Rock.
+    </div>
+    <div class="coverage-row">
+      <div class="coverage-copy muted">
+        <strong>Online checks:</strong> {{ profileCoverage().onlineItems.join(', ') || 'None configured' }}.
+        <strong class="coverage-sep">Vault / Local-only (never sent to APIs):</strong>
+        {{ profileCoverage().localOnlyItems.length ? profileCoverage().localOnlyItems.join(', ') : 'DOB, Address, SSN, Passport, Gov ID' }}.
+      </div>
+      <div class="actions">
+        <a routerLink="/account"><button type="button" class="btn-sm">Edit Identifiers</button></a>
+        <button type="button" class="btn-sm" (click)="breachTab.set('local')">Open Local Check</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Identifiers Checked</div>
+      <div class="metric-value">{{ state.breachState()?.scans?.length ?? 0 }}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Open Exposures</div>
+      <div class="metric-value">{{ state.openBreachCount() }}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">High-Risk Stealer Logs</div>
+      <div class="metric-value">{{ totalStealerLogs() }}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Resolved Breaches</div>
+      <div class="metric-value">{{ resolvedCount() }}</div>
+    </div>
+  </div>
+
+  @if (state.breachState(); as bState) {
+    <div class="category-grid">
+      @for (cat of bState.categories; track cat.id) {
+        <button
+          type="button"
+          class="category-tile"
+          [class.selected]="selectedCategory() === cat.id"
+          (click)="toggleCategory(cat.id)"
+        >
+          <div class="cat-count" [class.alert]="(bState.categoryCounts[cat.id] || 0) > 0">
+            {{ bState.categoryCounts[cat.id] || 0 }}
+          </div>
+          <div class="cat-name">{{ cat.shortLabel }}</div>
+        </button>
+      }
+    </div>
+  }
+
+  <div class="panel">
+    @if (filteredBreaches().length === 0) {
+      <p class="muted no-margin">No breach exposures found yet. Run "Scan My Profile" or check a specific identifier above.</p>
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Breach</th>
+              <th>Identifier</th>
+              <th>Source</th>
+              <th>Year</th>
+              <th>Exposed Data</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of filteredBreaches(); track row.queryKey + '::' + row.breach.name) {
+              <tr>
+                <td>
+                  <div class="item-title">{{ row.breach.name }}</div>
+                  <div class="muted">{{ row.breach.domain || row.breach.industry }}</div>
+                </td>
+                <td>
+                  <code>{{ row.queryKey }}</code>
+                  <div class="muted">{{ row.queryType }}</div>
+                </td>
+                <td>{{ row.breach.source }}</td>
+                <td>{{ row.breach.breachYear }}</td>
+                <td>{{ row.breach.exposedData.slice(0, 6).join(', ') }}</td>
+                <td>
+                  <span [class.text-ok]="row.resolved" [class.text-danger]="!row.resolved">
+                    {{ row.resolved ? 'Resolved' : 'Exposed' }}
+                  </span>
+                </td>
+                <td>
+                  <button class="btn-sm" (click)="toggleResolved(row)">
+                    {{ row.resolved ? 'Reopen' : 'Mark Resolved' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}
+
+@if (breachTab() === 'catalog') {
+  <div class="panel">
+    <div class="search-row">
+      <input
+        [(ngModel)]="catalogQuery"
+        name="catalogQuery"
+        placeholder="Search global breaches (e.g., NPD, Equifax, Change Healthcare)..."
+        class="search-input"
+        (keyup.enter)="loadCatalog()"
+      />
+      <select [(ngModel)]="catalogCategory" name="catalogCategory" (change)="loadCatalog()">
+        <option value="all">All PII Categories</option>
+        <option value="ssn">SSN &amp; Tax IDs</option>
+        <option value="passport_id">Passports &amp; Gov IDs</option>
+        <option value="dob">Dates of Birth</option>
+        <option value="address">Physical Addresses</option>
+        <option value="phone">Phone Numbers</option>
+        <option value="financial">Financial &amp; Cards</option>
+        <option value="credentials">Passwords &amp; Stealers</option>
+        <option value="medical">Medical &amp; Health</option>
+      </select>
+      <button class="btn-primary" (click)="loadCatalog()" [disabled]="loadingCatalog()">
+        {{ loadingCatalog() ? 'Loading...' : 'Search Catalog' }}
+      </button>
+    </div>
+    @if (catalog(); as catRes) {
+      <div class="muted helper-line">
+        Source: {{ catRes.source }} · Showing {{ catRes.entries.length }} of {{ catRes.filteredCount }} matching ({{ catRes.totalCatalogCount }} total indexed).
+      </div>
+    }
+  </div>
+
+  <div class="panel">
+    @if (!catalog() || catalog()!.entries.length === 0) {
+      <p class="muted no-margin">
+        {{ loadingCatalog() ? 'Fetching live public breach catalog...' : 'No catalog matches found.' }}
+      </p>
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Breach</th>
+              <th>Date</th>
+              <th>Exposed Records</th>
+              <th>Data Classes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of catalog()!.entries; track entry.name) {
+              <tr>
+                <td>
+                  <div class="item-title">{{ entry.title }}</div>
+                  <div class="muted">{{ entry.description }}</div>
+                </td>
+                <td class="nowrap">{{ entry.breachDate || entry.breachYear }}</td>
+                <td>{{ entry.pwnCount | number }}</td>
+                <td>{{ entry.dataClasses.slice(0, 6).join(', ') }}</td>
+                <td>
+                  <button class="btn-sm" (click)="trackCatalog(entry)">Track Exposure</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}
+
+@if (breachTab() === 'local') {
+  <div class="panel">
+    <h3>Offline Leak &amp; Document PII Scanner</h3>
+    <p class="muted local-intro">
+      Runs 100% locally in your browser. Pasted text and optional sensitive numbers never leave this device.
+    </p>
+    <div class="form-grid local-grid">
+      <label class="field">Optional Street Address (memory-only)
+        <input [(ngModel)]="localAddress" name="localAddress" placeholder="123 Main St" autocomplete="off" />
+      </label>
+      <label class="field">Optional Date of Birth (memory-only)
+        <input [(ngModel)]="localDob" name="localDob" placeholder="1990-02-14" autocomplete="off" />
+      </label>
+      <label class="field">Optional SSN / Tax ID (memory-only)
+        <input [(ngModel)]="localSsn" name="localSsn" type="password" placeholder="123-45-6789" autocomplete="off" />
+      </label>
+      <label class="field">Optional Passport / Gov ID (memory-only)
+        <input [(ngModel)]="localGovId" name="localGovId" type="password" placeholder="P12345678" autocomplete="off" />
+      </label>
+      <label class="field full">Paste dump text, email archive, or document extract
+        <textarea [(ngModel)]="localText" name="localText" rows="5" placeholder="Paste text to scan locally against your profile, DOB, address, phones, SSN, and passport..."></textarea>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" (click)="runLocalPiiScan()" [disabled]="!localText.trim()">Scan Locally</button>
+      <button (click)="clearLocalScan()">Clear</button>
+    </div>
+
+    @if (localScanExecuted()) {
+      <div class="local-results">
+        @if (localMatches().length === 0) {
+          <div class="notice ok no-margin">No monitored identifiers or high-risk numbers matched in the scanned text.</div>
+        } @else {
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Field</th><th>Category</th><th>Masked Value</th><th>Hits</th><th>Redacted Context</th></tr>
+              </thead>
+              <tbody>
+                @for (m of localMatches(); track m.label + m.maskedValue) {
+                  <tr>
+                    <td class="item-title">{{ m.label }}</td>
+                    <td>{{ m.category }}</td>
+                    <td><code>{{ m.maskedValue }}</code></td>
+                    <td>{{ m.matchCount }}</td>
+                    <td><code>{{ m.snippets[0] }}</code></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="panel">
+    <h3>K-Anonymity Password Exposure Check</h3>
+    <p class="muted local-intro">
+      Hashes your password with SHA-1 in your browser and sends only the first 5 hex characters to the Have I Been Pwned range API.
+    </p>
+    <div class="search-row">
+      <input [(ngModel)]="passwordInput" name="passwordInput" type="password" placeholder="Enter password to test..." class="search-input" autocomplete="off" />
+      <button class="btn-primary" (click)="checkPasswordKAnon()" [disabled]="checkingPassword() || !passwordInput">
+        {{ checkingPassword() ? 'Checking...' : 'Check Password' }}
+      </button>
+    </div>
+    @if (passwordCheckResult() !== null) {
+      <div
+        class="notice password-result"
+        [class.error]="passwordCheckResult()! > 0"
+        [class.ok]="passwordCheckResult()! === 0"
+      >
+        @if (passwordCheckResult()! > 0) {
+          Found in {{ passwordCheckResult()! | number }} known password breach records. Rotate this password immediately.
+        } @else {
+          Not found in known password breach dumps.
+        }
+      </div>
+    }
+  </div>
+}

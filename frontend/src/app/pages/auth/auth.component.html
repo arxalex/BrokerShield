@@ -1,0 +1,54 @@
+<main class="auth-shell">
+  <div class="panel">
+    <div class="brand auth-brand">
+      <img src="favicon.svg" alt="BrokerShield" />
+      <span>BrokerShield</span>
+    </div>
+
+    @if (!state.hasAccounts()) {
+      <h2 class="auth-title">Create Admin Account</h2>
+      <p class="muted auth-subtitle">Set up your household privacy console on PostgreSQL.</p>
+      @if (state.statusError()) {
+        <div class="notice error">{{ state.statusError() }}</div>
+      }
+      <form (ngSubmit)="registerAdmin()" class="auth-form">
+        <label class="field">Full Name
+          <input [(ngModel)]="onboardForm.fullName" name="fullName" placeholder="Jane Doe" required />
+        </label>
+        <label class="field">Email
+          <input [(ngModel)]="onboardForm.privacyEmail" name="privacyEmail" type="email" placeholder="you&#64;domain.com" required />
+        </label>
+        <label class="field">Password (min 8 characters)
+          <input [(ngModel)]="onboardForm.password" name="password" type="password" required />
+        </label>
+        <label class="field">Privacy Jurisdiction
+          <select [(ngModel)]="onboardForm.jurisdiction" name="jurisdiction">
+            @for (j of jurisdictions; track j.code) {
+              <option [value]="j.code">{{ j.label }}</option>
+            }
+          </select>
+        </label>
+        <button class="btn-primary auth-submit" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Creating...' : 'Create Admin Account' }}
+        </button>
+      </form>
+    } @else {
+      <h2 class="auth-title">Sign In</h2>
+      <p class="muted auth-subtitle">Access your personal broker removals and breach monitor.</p>
+      @if (state.statusError()) {
+        <div class="notice error">{{ state.statusError() }}</div>
+      }
+      <form (ngSubmit)="login()" class="auth-form">
+        <label class="field">Email
+          <input [(ngModel)]="loginForm.email" name="email" type="email" required />
+        </label>
+        <label class="field">Password
+          <input [(ngModel)]="loginForm.password" name="password" type="password" required />
+        </label>
+        <button class="btn-primary auth-submit" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+    }
+  </div>
+</main>

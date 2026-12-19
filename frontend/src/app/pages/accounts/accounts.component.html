@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div>
+    <h2>Household Accounts</h2>
+    <p class="page-subtitle">Each user keeps separate scans, breach history, and protection progress.</p>
+  </div>
+  @if (state.currentUser()?.role === 'admin') {
+    <div class="actions">
+      <button class="btn-primary" type="button" (click)="openAddModal()">Add</button>
+    </div>
+  }
+</div>
+
+<div class="panel">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Jurisdiction</th>
+          @if (state.currentUser()?.role === 'admin') {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of state.members(); track m.id) {
+          <tr>
+            <td class="member-name">{{ m.fullName }}</td>
+            <td><code>{{ m.privacyEmail }}</code></td>
+            <td>{{ m.role === 'admin' ? 'Admin' : 'Family Member' }}</td>
+            <td>{{ m.jurisdiction }}</td>
+            @if (state.currentUser()?.role === 'admin') {
+              <td>
+                @if (m.id !== state.currentUser()?.id) {
+                  <button class="btn-sm btn-danger" type="button" (click)="deleteMember(m.id)">Remove</button>
+                } @else {
+                  <span class="muted">You</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (showAddModal()) {
+  <div class="modal-backdrop" (click)="!saving() && closeAddModal()">
+    <div class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="add-member-title" (click)="$event.stopPropagation()">
+      <div class="page-header modal-header">
+        <div>
+          <h3 id="add-member-title" class="modal-title">Add Family Member</h3>
+          <div class="muted">Create a separate account with its own scans and breach watchlist.</div>
+        </div>
+        <button class="btn-sm" type="button" (click)="closeAddModal()" [disabled]="saving()">Close</button>
+      </div>
+
+      <form (ngSubmit)="addMember()" class="form-grid">
+        <label class="field">Full Name
+          <input [(ngModel)]="newMember.fullName" name="fullName" placeholder="Alex Morgan" required />
+        </label>
+        <label class="field">Email
+          <input [(ngModel)]="newMember.privacyEmail" name="privacyEmail" type="email" placeholder="alex&#64;example.com" required />
+        </label>
+        <label class="field full">Password (min 8 chars)
+          <input [(ngModel)]="newMember.password" name="password" type="password" placeholder="Create a strong password" required minlength="8" />
+        </label>
+        <label class="field">Role
+          <select [(ngModel)]="newMember.role" name="role">
+            <option value="member">Family Member</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label class="field">Jurisdiction
+          <select [(ngModel)]="newMember.jurisdiction" name="jurisdiction">
+            @for (j of jurisdictions; track j.code) {
+              <option [value]="j.code">{{ j.label }}</option>
+            }
+          </select>
+        </label>
+        <div class="full modal-actions">
+          <button type="button" (click)="closeAddModal()" [disabled]="saving()">Cancel</button>
+          <button class="btn-primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Adding...' : 'Add Account' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

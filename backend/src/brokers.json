@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-18",
+  "description": "BrokerShield verified data broker catalog for GitHub JSON sync.",
+  "brokers": [
+    {
+      "id": "acxiom",
+      "name": "Acxiom LLC",
+      "privacyEmail": "privacy@acxiom.com",
+      "optOutUrl": "https://www.acxiom.com/about-us/privacy/us-privacy-request/",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Major household & demographic marketing compiler; regularly acknowledges emailed statutory requests."
+    },
+    {
+      "id": "lexisnexis",
+      "name": "LexisNexis Risk Solutions",
+      "privacyEmail": "privacy.information.mgr@lexisnexisrisk.com",
+      "optOutUrl": "https://optout.lexisnexis.com/",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Frequently claims GLBA/FCRA exemptions; requires firm statutory rebuttal for non-exempt marketing files."
+    },
+    {
+      "id": "spokeo",
+      "name": "Spokeo Inc.",
+      "privacyEmail": "privacy@spokeo.com",
+      "optOutUrl": "https://www.spokeo.com/optout",
+      "searchUrlTemplate": "https://www.spokeo.com/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "People search aggregator; responds reliably to CCPA/GDPR deletion emails with confirmation numbers."
+    },
+    {
+      "id": "whitepages",
+      "name": "Whitepages Inc.",
+      "privacyEmail": "privacy@whitepages.com",
+      "optOutUrl": "https://www.whitepages.com/suppression-requests",
+      "searchUrlTemplate": "https://www.whitepages.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Often deflects to web portal; email requests referencing CPPA registration trigger manual suppression."
+    },
+    {
+      "id": "beenverified",
+      "name": "BeenVerified (The Control Group)",
+      "privacyEmail": "privacy@beenverified.com",
+      "optOutUrl": "https://www.beenverified.com/app/optout/search",
+      "searchUrlTemplate": "https://www.beenverified.com/people/{first}-{last}/",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Covers sister brands including NeighborWho, NumberGuru, and PeopleSmart."
+    },
+    {
+      "id": "intelius",
+      "name": "PeopleConnect / Intelius",
+      "privacyEmail": "privacy@peopleconnect.us",
+      "optOutUrl": "https://suppression.peopleconnect.us/",
+      "searchUrlTemplate": "https://www.intelius.com/people-search/{first}-{last}/",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Umbrella suppression applies across Intelius, TruthFinder, Instant Checkmate, and US Search."
+    },
+    {
+      "id": "epsilon",
+      "name": "Epsilon Data Management",
+      "privacyEmail": "optout@epsilon.com",
+      "optOutUrl": "https://legal.epsilon.com/us/consumer-privacy-request",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Processes email-based do-not-sell and deletion notices within 15–30 days."
+    },
+    {
+      "id": "oracle-advertising",
+      "name": "Oracle Data Cloud (BlueKai)",
+      "privacyEmail": "privacy_ww@oracle.com",
+      "optOutUrl": "https://www.oracle.com/legal/privacy/privacy-choices.html",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Ad-tech audience profiles and offline-to-online identity graphs."
+    },
+    {
+      "id": "liveramp",
+      "name": "LiveRamp Holdings",
+      "privacyEmail": "privacy@liveramp.com",
+      "optOutUrl": "https://yourrights.liveramp.com/home",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Major identity resolution spine (RampID); honors email opt-out notices promptly."
+    },
+    {
+      "id": "experian-marketing",
+      "name": "Experian Marketing Services",
+      "privacyEmail": "consumerprivacy@experian.com",
+      "optOutUrl": "https://www.experian.com/privacy/your-privacy-choices",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Separates marketing data broker division from FCRA credit bureau files."
+    },
+    {
+      "id": "zoominfo",
+      "name": "ZoomInfo Technologies",
+      "privacyEmail": "privacy@zoominfo.com",
+      "optOutUrl": "https://privacyrequest.zoominfo.com/remove/verify",
+      "searchUrlTemplate": "https://www.zoominfo.com/p/{first}-{last}",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Work email, direct dial, and employment history directory."
+    },
+    {
+      "id": "radaris",
+      "name": "Radaris America",
+      "privacyEmail": "privacy@radaris.com",
+      "optOutUrl": "https://radaris.com/control/privacy",
+      "searchUrlTemplate": "https://radaris.com/p/{first}/{last}/",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Known for slow replies and re-listing; benefits strongly from automated 45-day follow-up chasing."
+    },
+    {
+      "id": "corelogic",
+      "name": "CoreLogic Solutions",
+      "privacyEmail": "privacy@corelogic.com",
+      "optOutUrl": "https://www.corelogic.com/privacy-center/",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Property, rental, and consumer attribute intelligence."
+    },
+    {
+      "id": "data-axle",
+      "name": "Data Axle (InfoUSA)",
+      "privacyEmail": "privacy@data-axle.com",
+      "optOutUrl": "https://www.data-axle.com/privacy-policy/",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Consumer and business mailing list compiler."
+    },
+    {
+      "id": "atdata",
+      "name": "AtData (TowerData)",
+      "privacyEmail": "privacy@atdata.com",
+      "optOutUrl": "https://atdata.com/opt-out/",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Email intelligence and household identity mapping."
+    },
+    {
+      "id": "infutor",
+      "name": "Verisk Marketing Solutions (Infutor)",
+      "privacyEmail": "privacy@infutor.com",
+      "optOutUrl": "https://www.infutor.com/privacy-request/",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Consumer identity resolution and telephone/address linkage."
+    },
+    {
+      "id": "fastpeoplesearch",
+      "name": "FastPeopleSearch",
+      "privacyEmail": "privacy@fastpeoplesearch.com",
+      "optOutUrl": "https://www.fastpeoplesearch.com/removal",
+      "searchUrlTemplate": "https://www.fastpeoplesearch.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "High-traffic free people directory publishing addresses, phone numbers, and relatives."
+    },
+    {
+      "id": "nuwber",
+      "name": "Nuwber",
+      "privacyEmail": "support@nuwber.com",
+      "optOutUrl": "https://nuwber.com/removal/link",
+      "searchUrlTemplate": "https://nuwber.com/search?name={first}+{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Aggregates public phone, address, and household relationship records."
+    },
+    {
+      "id": "peoplefinders",
+      "name": "PeopleFinders (Confi-Chek)",
+      "privacyEmail": "privacy@peoplefinders.com",
+      "optOutUrl": "https://www.peoplefinders.com/opt-out",
+      "searchUrlTemplate": "https://www.peoplefinders.com/people/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Major public-records aggregator also feeding downstream people search brands."
+    },
+    {
+      "id": "mylife",
+      "name": "MyLife.com",
+      "privacyEmail": "privacy@mylife.com",
+      "optOutUrl": "https://www.mylife.com/ccpa/index.pubview",
+      "searchUrlTemplate": "https://www.mylife.com/pub-search/search?fname={first}&lname={last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Publishes public reputation scores and background profiles; frequently resists informal opt-outs."
+    },
+    {
+      "id": "peekyou",
+      "name": "PeekYou",
+      "privacyEmail": "privacy@peekyou.com",
+      "optOutUrl": "https://www.peekyou.com/about/contact/optout/",
+      "searchUrlTemplate": "https://www.peekyou.com/{first}_{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Indexes social media handles, usernames, and public web mentions."
+    },
+    {
+      "id": "familytreenow",
+      "name": "FamilyTreeNow",
+      "privacyEmail": "privacy@familytreenow.com",
+      "optOutUrl": "https://www.familytreenow.com/optout",
+      "searchUrlTemplate": "https://www.familytreenow.com/search/genealogy/results?first={first}&last={last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Exposes current/past home addresses, birth years, and family tree links."
+    },
+    {
+      "id": "thatsthem",
+      "name": "That'sThem",
+      "privacyEmail": "privacy@thatsthem.com",
+      "optOutUrl": "https://thatsthem.com/optout",
+      "searchUrlTemplate": "https://thatsthem.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Reverse phone, email, IP, and VIN lookup directory."
+    },
+    {
+      "id": "usphonebook",
+      "name": "USPhoneBook",
+      "privacyEmail": "privacy@usphonebook.com",
+      "optOutUrl": "https://www.usphonebook.com/opt-out",
+      "searchUrlTemplate": "https://www.usphonebook.com/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Reverse telephone and mobile carrier lookup directory."
+    },
+    {
+      "id": "clustrmaps",
+      "name": "ClustrMaps",
+      "privacyEmail": "support@clustrmaps.com",
+      "optOutUrl": "https://clustrmaps.com/bl/opt-out",
+      "searchUrlTemplate": "https://clustrmaps.com/persons/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Maps home addresses, property values, and household residents publicly."
+    },
+    {
+      "id": "cyberbackgroundchecks",
+      "name": "CyberBackgroundChecks",
+      "privacyEmail": "privacy@cyberbackgroundchecks.com",
+      "optOutUrl": "https://www.cyberbackgroundchecks.com/removal",
+      "searchUrlTemplate": "https://www.cyberbackgroundchecks.com/people/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Free address, phone, email, and associate lookup."
+    },
+    {
+      "id": "fastbackgroundcheck",
+      "name": "FastBackgroundCheck",
+      "privacyEmail": "privacy@fastbackgroundcheck.com",
+      "optOutUrl": "https://www.fastbackgroundcheck.com/opt-out",
+      "searchUrlTemplate": "https://www.fastbackgroundcheck.com/people/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Public records directory displaying phone numbers and address history."
+    },
+    {
+      "id": "searchpeoplefree",
+      "name": "SearchPeopleFREE",
+      "privacyEmail": "privacy@searchpeoplefree.com",
+      "optOutUrl": "https://www.searchpeoplefree.com/opt-out",
+      "searchUrlTemplate": "https://www.searchpeoplefree.com/find/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Free residential directory indexing age, relatives, and prior addresses."
+    },
+    {
+      "id": "smartbackgroundchecks",
+      "name": "SmartBackgroundChecks",
+      "privacyEmail": "privacy@smartbackgroundchecks.com",
+      "optOutUrl": "https://www.smartbackgroundchecks.com/optout",
+      "searchUrlTemplate": "https://www.smartbackgroundchecks.com/people/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Publishes addresses, phone records, and linked relatives."
+    },
+    {
+      "id": "checkpeople",
+      "name": "CheckPeople",
+      "privacyEmail": "privacy@checkpeople.com",
+      "optOutUrl": "https://checkpeople.com/opt-out",
+      "searchUrlTemplate": "https://checkpeople.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA",
+        "TX Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Paid background and public records search service."
+    },
+    {
+      "id": "voterrecords",
+      "name": "VoterRecords",
+      "privacyEmail": "privacy@voterrecords.com",
+      "optOutUrl": "https://voterrecords.com/faq#optout",
+      "searchUrlTemplate": "https://voterrecords.com/voters/{first}-{last}/1",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Republishes state voter registration rolls including party affiliation and home address."
+    },
+    {
+      "id": "privateeye",
+      "name": "PrivateEye (PeopleFinders Network)",
+      "privacyEmail": "privacy@privateeye.com",
+      "optOutUrl": "https://www.privateeye.com/opt-out",
+      "searchUrlTemplate": "https://www.privateeye.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Consumer people search brand exposing phones and residential history."
+    },
+    {
+      "id": "publicrecordsnow",
+      "name": "PublicRecordsNow",
+      "privacyEmail": "privacy@publicrecordsnow.com",
+      "optOutUrl": "https://www.publicrecordsnow.com/static/view/optout/",
+      "searchUrlTemplate": "https://www.publicrecordsnow.com/name/{first}+{last}/",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Public records and reverse phone search portal."
+    },
+    {
+      "id": "cocofinder",
+      "name": "CocoFinder",
+      "privacyEmail": "privacy@cocofinder.com",
+      "optOutUrl": "https://cocofinder.com/remove-my-info",
+      "searchUrlTemplate": "https://cocofinder.com/name/{first}-{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "People search directory aggregating phone, email, and background details."
+    },
+    {
+      "id": "officialusa",
+      "name": "OfficialUSA",
+      "privacyEmail": "privacy@officialusa.com",
+      "optOutUrl": "https://www.officialusa.com/removals/",
+      "searchUrlTemplate": "https://www.officialusa.com/names/{first}-{last}/",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Publishes public-record name, phone, and address directories."
+    },
+    {
+      "id": "anywho",
+      "name": "AnyWho (AT&T / YP)",
+      "privacyEmail": "privacy@anywho.com",
+      "optOutUrl": "https://www.anywho.com/help/privacy",
+      "searchUrlTemplate": "https://www.anywho.com/people/{first}+{last}",
+      "category": "People Search",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "White pages and reverse phone directory."
+    },
+    {
+      "id": "equifax-marketing",
+      "name": "Equifax Marketing & Consumer Data",
+      "privacyEmail": "privacy@equifax.com",
+      "optOutUrl": "https://www.equifax.com/privacy/your-privacy-choices/",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Commercial marketing and demographic audience division separate from FCRA credit reporting."
+    },
+    {
+      "id": "transunion-marketing",
+      "name": "TransUnion Interactive & Marketing",
+      "privacyEmail": "privacy@transunion.com",
+      "optOutUrl": "https://www.transunion.com/consumer-privacy",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "TruAudience marketing graphs and non-FCRA consumer profile brokerage."
+    },
+    {
+      "id": "merkle",
+      "name": "Merkle (Dentsu)",
+      "privacyEmail": "privacy@merkle.com",
+      "optOutUrl": "https://www.merkle.com/en/legal/privacy-policy.html",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Merkury identity and consumer audience data broker."
+    },
+    {
+      "id": "catalina",
+      "name": "Catalina Marketing",
+      "privacyEmail": "privacy@catalina.com",
+      "optOutUrl": "https://www.catalina.com/privacy-policy",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Retail shopper purchase history and loyalty card analytics broker."
+    },
+    {
+      "id": "analyticsiq",
+      "name": "AnalyticsIQ",
+      "privacyEmail": "privacy@analyticsiq.com",
+      "optOutUrl": "https://analyticsiq.com/privacy-policy/",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Predictive consumer psychology, household income, and lifestyle data broker."
+    },
+    {
+      "id": "claritas",
+      "name": "Claritas",
+      "privacyEmail": "privacy@claritas.com",
+      "optOutUrl": "https://claritas.com/privacy-legal/",
+      "category": "Consumer Marketing",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Household segmentation (PRIZM) and multichannel marketing data."
+    },
+    {
+      "id": "fullcontact",
+      "name": "FullContact",
+      "privacyEmail": "privacy@fullcontact.com",
+      "optOutUrl": "https://www.fullcontact.com/privacy/your-privacy-choices/",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Person-level identity resolution API linking emails, phones, and social profiles."
+    },
+    {
+      "id": "lotame",
+      "name": "Lotame Solutions",
+      "privacyEmail": "privacy@lotame.com",
+      "optOutUrl": "https://www.lotame.com/about-lotame/privacy/",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Cross-device behavioral data marketplace and Panorama ID graph."
+    },
+    {
+      "id": "tapad",
+      "name": "Tapad (Experian)",
+      "privacyEmail": "privacy@tapad.com",
+      "optOutUrl": "https://www.tapad.com/privacy-policy",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Cross-device household identity graph linking mobile, desktop, and CTV."
+    },
+    {
+      "id": "thrinx-neustar",
+      "name": "TransUnion TruAudience (Neustar)",
+      "privacyEmail": "privacy@team.neustar",
+      "optOutUrl": "https://www.home.neustar/privacy/opt-out",
+      "category": "Identity Graph",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Real-time identity verification, caller ID, and marketing attribution graph."
+    },
+    {
+      "id": "apollo-io",
+      "name": "Apollo.io",
+      "privacyEmail": "privacy@apollo.io",
+      "optOutUrl": "https://www.apollo.io/privacy-policy/remove",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Sales intelligence database indexing work emails, job titles, and direct dials."
+    },
+    {
+      "id": "lusha",
+      "name": "Lusha Systems",
+      "privacyEmail": "privacy@lusha.com",
+      "optOutUrl": "https://www.lusha.com/privacy-center/",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Crowdsourced B2B phone number and corporate email directory."
+    },
+    {
+      "id": "rocketreach",
+      "name": "RocketReach",
+      "privacyEmail": "privacy@rocketreach.co",
+      "optOutUrl": "https://rocketreach.co/claim-profile",
+      "searchUrlTemplate": "https://rocketreach.co/person?name={first}+{last}",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Indexes personal and corporate email addresses and social links."
+    },
+    {
+      "id": "clearbit",
+      "name": "Clearbit (HubSpot)",
+      "privacyEmail": "privacy@clearbit.com",
+      "optOutUrl": "https://clearbit.com/privacy",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Real-time email enrichment and corporate contact intelligence."
+    },
+    {
+      "id": "people-data-labs",
+      "name": "People Data Labs",
+      "privacyEmail": "privacy@peopledatalabs.com",
+      "optOutUrl": "https://www.peopledatalabs.com/opt-out-form",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Massive API-sold resume, email, phone, and employment profile dataset."
+    },
+    {
+      "id": "cognism",
+      "name": "Cognism",
+      "privacyEmail": "privacy@cognism.com",
+      "optOutUrl": "https://www.cognism.com/opt-out",
+      "category": "B2B Intelligence",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Low",
+      "notes": "Global B2B phone-verified contact database (US, UK, EU)."
+    },
+    {
+      "id": "thomson-reuters-clear",
+      "name": "Thomson Reuters CLEAR",
+      "privacyEmail": "privacy.enquiries@thomsonreuters.com",
+      "optOutUrl": "https://privacyportal-cdn.onetrust.com/dsarwebform/dbf5ae8a-0a6a-4f4b-b527-7f94d0de6bbc/5dc91c0f-f1b7-4b6e-9d42-76043adaf72d.html",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "High",
+      "notes": "Investigative dossier aggregator covering utility, property, and identity records."
+    },
+    {
+      "id": "delvepoint",
+      "name": "Delvepoint (Interactive Data)",
+      "privacyEmail": "privacy@delvepoint.com",
+      "optOutUrl": "https://www.delvepoint.com/opt-out",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Skiptracing, asset, and address history broker."
+    },
+    {
+      "id": "idi-core",
+      "name": "idiCORE (Interactive Data LLC)",
+      "privacyEmail": "privacy@ididata.com",
+      "optOutUrl": "https://www.ididata.com/privacy-policy/",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA",
+        "TX Registry",
+        "OR Registry",
+        "VT Registry"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Identity intelligence and background linking database."
+    },
+    {
+      "id": "checkr",
+      "name": "Checkr",
+      "privacyEmail": "privacy@checkr.com",
+      "optOutUrl": "https://candidate.checkr.com/privacy/requests",
+      "category": "Risk & Background",
+      "registries": [
+        "CA CPPA"
+      ],
+      "supportsEmailOptOut": true,
+      "typicalDifficulty": "Medium",
+      "notes": "Automated background screening and public court record aggregator."
+    }
+  ]
+}

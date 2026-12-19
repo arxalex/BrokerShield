@@ -1,0 +1,24 @@
+.no-margin {
+  margin: 0;
+}
+
+.summary-line {
+  margin-top: 0;
+}
+
+.broker-title {
+  font-weight: 500;
+}
+
+.status-label {
+  white-space: nowrap;
+  cursor: help;
+}
+
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}

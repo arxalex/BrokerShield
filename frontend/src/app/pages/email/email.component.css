@@ -1,0 +1,31 @@
+.email-panel {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.port-row {
+  display: flex;
+  gap: 6px;
+}
+
+.port-input {
+  width: 100px;
+}
+
+.security-select {
+  flex: 1;
+}
+
+.container-toggles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+}
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

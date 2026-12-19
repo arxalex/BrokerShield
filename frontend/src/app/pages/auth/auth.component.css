@@ -1,0 +1,27 @@
+.auth-shell {
+  max-width: 420px;
+  margin: 72px auto;
+  padding: 0 16px;
+}
+
+.auth-brand {
+  padding: 0 0 14px;
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.auth-subtitle {
+  margin: 0 0 16px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+.auth-submit {
+  margin-top: 6px;
+}

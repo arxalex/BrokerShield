@@ -1,0 +1,66 @@
+<app-toast-container />
+
+@if (!state.authChecked()) {
+  <div class="boot-screen muted">Loading BrokerShield...</div>
+} @else if (!state.currentUser()) {
+  <router-outlet />
+} @else {
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <img src="favicon.svg" alt="BrokerShield" />
+          <span>BrokerShield</span>
+        </div>
+        <nav>
+          <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          <a routerLink="/scans" routerLinkActive="active">Broker Scan</a>
+          <a routerLink="/breaches" routerLinkActive="active">Breaches</a>
+          <a routerLink="/protection" routerLinkActive="active">Protection</a>
+          <a routerLink="/accounts" routerLinkActive="active">Accounts</a>
+          <a routerLink="/brokers" routerLinkActive="active">Brokers</a>
+          @if (state.currentUser()?.role === 'admin') {
+            <a routerLink="/email" routerLinkActive="active">Email</a>
+          }
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a
+          routerLink="/account"
+          routerLinkActive="active"
+          class="account-card"
+          title="Edit account and monitored identifiers"
+        >
+          <div class="avatar">{{ state.userInitials() }}</div>
+          <div class="account-meta">
+            <span class="account-name">{{ state.currentUser()!.fullName }}</span>
+            <span class="account-email">{{ state.currentUser()!.privacyEmail }}</span>
+          </div>
+        </a>
+        <button (click)="logout()" class="btn-sm signout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      @if (state.scanPromptMember(); as member) {
+        <div class="panel scan-prompt">
+          <div>
+            <strong>Start your initial broker scan for {{ member.fullName }}?</strong>
+            <div class="muted">
+              Checks public people-search listings across the {{ state.brokers().length }} configured brokers.
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn-primary" (click)="runInitialScan()" [disabled]="state.scanning()">
+              {{ state.scanning() ? 'Scanning...' : 'Start Scan' }}
+            </button>
+            <button (click)="state.scanPromptMember.set(null)">Not Now</button>
+          </div>
+        </div>
+      }
+
+      <router-outlet />
+    </main>
+  </div>
+}

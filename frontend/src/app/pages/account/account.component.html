@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div>
+    <h2>Account &amp; Monitored Identifiers</h2>
+    <p class="page-subtitle">Manage your profile, aliases, and sensitive identity metadata used for breach tracking.</p>
+  </div>
+</div>
+
+<div class="panel account-panel">
+  <form (ngSubmit)="saveProfile()" class="form-grid">
+    <label class="field">Full Name
+      <input [(ngModel)]="profileForm.fullName" name="pfName" required />
+    </label>
+    <label class="field">Primary Email
+      <input [(ngModel)]="profileForm.privacyEmail" name="pfEmail" type="email" required />
+    </label>
+    <label class="field">Privacy Law / Jurisdiction
+      <select [(ngModel)]="profileForm.jurisdiction" name="pfJurisdiction">
+        @for (j of jurisdictions; track j.code) {
+          <option [value]="j.code">{{ j.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">Date of Birth (YYYY-MM-DD)
+      <input [(ngModel)]="profileForm.dateOfBirth" name="pfDob" placeholder="1988-04-15" />
+    </label>
+    <label class="field">City
+      <input [(ngModel)]="profileForm.city" name="pfCity" />
+    </label>
+    <label class="field">State / Region
+      <input [(ngModel)]="profileForm.region" name="pfRegion" />
+    </label>
+    <label class="field">Street Address
+      <input [(ngModel)]="profileForm.streetAddress" name="pfStreet" />
+    </label>
+    <label class="field">Postal / ZIP Code
+      <input [(ngModel)]="profileForm.postalCode" name="pfPostal" />
+    </label>
+    <label class="field full">Aliases / Alternate Emails / Usernames (comma-separated)
+      <input [(ngModel)]="profileForm.aliasesText" name="pfAliases" placeholder="old&#64;email.com, jdoe, former-name" />
+    </label>
+    <label class="field">Phone Numbers (comma-separated)
+      <input [(ngModel)]="profileForm.phonesText" name="pfPhones" placeholder="+1 555-010-2030" />
+    </label>
+    <label class="field">IPv4 Addresses (comma-separated)
+      <input [(ngModel)]="profileForm.ipsText" name="pfIps" placeholder="203.0.113.10" />
+    </label>
+
+    <div class="full panel-subtle">
+      <div class="vault-title">Zero-Plaintext Sensitive Vault</div>
+      <div class="muted vault-subtitle">
+        SSN, Passport, and Government ID values are hashed with a random salt and stored only as masked previews. Never transmitted to external APIs.
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          SSN / Tax ID
+          @if (state.currentUser()?.sensitiveIdentity?.ssn?.masked && !profileForm.clearSsn) {
+            <span class="muted">
+              Saved: {{ state.currentUser()!.sensitiveIdentity!.ssn!.masked }}
+              <button type="button" class="btn-sm btn-danger clear-btn" (click)="profileForm.clearSsn = true">Clear</button>
+            </span>
+          }
+          <input [(ngModel)]="profileForm.ssnInput" name="pfSsn" type="password" placeholder="Enter new SSN to store masked hash" autocomplete="off" />
+        </label>
+        <label class="field">
+          Passport Number
+          @if (state.currentUser()?.sensitiveIdentity?.passport?.masked && !profileForm.clearPassport) {
+            <span class="muted">
+              Saved: {{ state.currentUser()!.sensitiveIdentity!.passport!.masked }}
+              <button type="button" class="btn-sm btn-danger clear-btn" (click)="profileForm.clearPassport = true">Clear</button>
+            </span>
+          }
+          <input [(ngModel)]="profileForm.passportInput" name="pfPassport" type="password" placeholder="Enter new passport to store masked hash" autocomplete="off" />
+        </label>
+        <label class="field full">
+          Driver's License / Gov ID
+          @if (state.currentUser()?.sensitiveIdentity?.govId?.masked && !profileForm.clearGovId) {
+            <span class="muted">
+              Saved: {{ state.currentUser()!.sensitiveIdentity!.govId!.masked }}
+              <button type="button" class="btn-sm btn-danger clear-btn" (click)="profileForm.clearGovId = true">Clear</button>
+            </span>
+          }
+          <input [(ngModel)]="profileForm.govIdInput" name="pfGovId" type="password" placeholder="Enter new Gov ID to store masked hash" autocomplete="off" />
+        </label>
+      </div>
+    </div>
+
+    <div class="full actions save-row">
+      <button class="btn-primary" type="submit" [disabled]="savingProfile()">
+        {{ savingProfile() ? 'Saving...' : 'Save Account Profile' }}
+      </button>
+    </div>
+  </form>
+</div>

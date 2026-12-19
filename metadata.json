@@ -1,6 +1,6 @@
 {
   "name": "BrokerShield Home Lab",
-  "description": "Self-hosted data broker removal dashboard and Docker Compose stack with Python FastAPI backend, Angular frontend, PostgreSQL, and flexible SMTP/IMAP or containerized mail server.",
+  "description": "Self-hosted data broker removal dashboard and Docker Compose stack with Hono TypeScript backend, Angular frontend, PostgreSQL, and flexible SMTP/IMAP or containerized mail server.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

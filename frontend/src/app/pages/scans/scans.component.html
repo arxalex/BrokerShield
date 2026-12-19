@@ -1,0 +1,112 @@
+<div class="page-header">
+  <div>
+    <h2>Broker Scan</h2>
+    <p class="page-subtitle">Public directory lookup results across {{ state.brokers().length }} configured data brokers.</p>
+  </div>
+  <div class="actions">
+    @if (latestScan(); as scan) {
+      @if (scan.foundCount > 0) {
+        <button type="button" (click)="queueAllFound()">Queue All Found ({{ scan.foundCount }})</button>
+      }
+    }
+    <button class="btn-primary" type="button" (click)="runScan()" [disabled]="state.scanning()">
+      {{ state.scanning() ? 'Scanning Brokers...' : (latestScan() ? 'Rescan Brokers' : 'Scan Brokers') }}
+    </button>
+  </div>
+</div>
+
+@if (latestScan(); as scan) {
+  <div class="segmented" role="tablist" aria-label="Filter scan results">
+    <button type="button" [class.active]="statusFilter() === 'all'" (click)="statusFilter.set('all')">
+      All ({{ scan.totalChecked }})
+    </button>
+    <button type="button" [class.active]="statusFilter() === 'found'" (click)="statusFilter.set('found')">
+      Found ({{ scan.foundCount }})
+    </button>
+    <button type="button" [class.active]="statusFilter() === 'manual_check'" (click)="statusFilter.set('manual_check')">
+      Manual Check ({{ scan.manualCheckCount }})
+    </button>
+    <button type="button" [class.active]="statusFilter() === 'private_broker'" (click)="statusFilter.set('private_broker')">
+      Direct Request ({{ scan.privateBrokerCount }})
+    </button>
+    <button type="button" [class.active]="statusFilter() === 'not_found'" (click)="statusFilter.set('not_found')">
+      Not Found ({{ scan.notFoundCount }})
+    </button>
+    @if (scan.errorCount > 0) {
+      <button type="button" [class.active]="statusFilter() === 'error'" (click)="statusFilter.set('error')">
+        Errors ({{ scan.errorCount }})
+      </button>
+    }
+  </div>
+
+  <div class="legend-bar muted">
+    <span><strong class="text-info">Direct Request</strong> = B2B or identity-graph broker with no public search page (send a deletion email directly).</span>
+    <span><strong class="text-warn">Manual Check</strong> = site blocked automated checks (e.g., HTTP 403/bot filter); open link to check manually.</span>
+  </div>
+}
+
+<div class="panel">
+  @if (!latestScan()) {
+    <p class="muted no-margin">
+      No scan results yet. Run a scan to check public broker directories for {{ state.currentUser()?.fullName }}.
+    </p>
+  } @else {
+    @if (latestScan(); as scan) {
+      <p class="muted summary-line">
+        Last scanned <code>{{ scan.completedAt.slice(0, 16).replace('T', ' ') }} UTC</code> ·
+        Checked <strong>{{ scan.totalChecked }}</strong> ·
+        Found <strong>{{ scan.foundCount }}</strong> ·
+        Manual Check <strong>{{ scan.manualCheckCount }}</strong> ·
+        Direct Request <strong>{{ scan.privateBrokerCount }}</strong>
+      </p>
+      @if (filteredResults().length === 0) {
+        <p class="muted no-margin">No brokers match the selected filter.</p>
+      } @else {
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Broker</th>
+                <th>Category</th>
+                <th>Result</th>
+                <th>Findings</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of filteredResults(); track row.brokerId) {
+                <tr>
+                  <td>
+                    <div class="broker-title">{{ row.brokerName }}</div>
+                    @if (row.checkedUrl) {
+                      <a [href]="row.checkedUrl" target="_blank" rel="noopener noreferrer" class="muted">
+                        {{ linkLabel(row.status) }}
+                      </a>
+                    }
+                  </td>
+                  <td>{{ row.category }}</td>
+                  <td>
+                    <span
+                      class="status-label"
+                      [attr.title]="statusHelp(row.status)"
+                      [class.text-danger]="row.status === 'found' || row.status === 'error'"
+                      [class.text-warn]="row.status === 'manual_check'"
+                      [class.text-info]="row.status === 'private_broker'"
+                      [class.text-ok]="row.status === 'not_found'"
+                    >
+                      {{ statusLabel(row.status) }}
+                    </span>
+                  </td>
+                  <td>{{ row.matchedFields.length ? row.matchedFields.join(', ') : row.note }}</td>
+                  <td>
+                    <button class="btn-sm" type="button" (click)="queueBroker(scan.memberId, row.brokerId)">Queue</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  }
+</div>

@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div>
+    <h2>Identity Protection</h2>
+    <p class="page-subtitle">Official credit freezes and identity hardening steps prioritized by your exposed data.</p>
+  </div>
+</div>
+
+<div class="metrics-grid protection-metrics">
+  <div class="metric-card">
+    <div class="metric-label">Completed</div>
+    <div class="metric-value">{{ completedCount() }} / {{ allSteps().length }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Priority Actions</div>
+    <div class="metric-value" [class.text-danger]="priorityRemainingCount() > 0">{{ priorityRemainingCount() }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Remaining</div>
+    <div class="metric-value">{{ remainingCount() }}</div>
+  </div>
+</div>
+
+<div class="segmented" role="tablist">
+  <button [class.active]="filter() === 'all'" (click)="filter.set('all')">All Steps</button>
+  <button [class.active]="filter() === 'priority'" (click)="filter.set('priority')">Priority</button>
+  <button [class.active]="filter() === 'completed'" (click)="filter.set('completed')">Completed</button>
+</div>
+
+<div class="panel">
+  @if (filteredSteps().length === 0) {
+    <p class="muted no-margin">
+      @if (filter() === 'priority') {
+        No open high-priority actions triggered by your current breach exposures.
+      } @else if (filter() === 'completed') {
+        No protection steps completed yet.
+      } @else {
+        No protection checklist steps available.
+      }
+    </p>
+  } @else {
+    @for (step of filteredSteps(); track step.id) {
+      <div class="step-row">
+        <div class="step-left">
+          <input
+            type="checkbox"
+            class="step-checkbox"
+            [checked]="step.completed"
+            [attr.aria-label]="'Mark ' + step.title + ' completed'"
+            (change)="toggleStep(step.id, $any($event.target).checked)"
+          />
+          <div>
+            <div class="step-title" [class.step-done]="step.completed">
+              {{ step.title }}
+              @if (step.priority === 'High' && !step.completed) {
+                <span class="text-danger priority-tag">Priority</span>
+              }
+            </div>
+            <div class="muted">{{ step.summary }}</div>
+          </div>
+        </div>
+        <a [href]="step.actionUrl" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="btn-sm">{{ step.actionLabel }}</button>
+        </a>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,35 @@
+.sync-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sync-input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.broker-name {
+  font-weight: 500;
+}
+
+.modal-narrow {
+  max-width: 520px;
+}
+
+.modal-header {
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}

@@ -1,11 +1,15 @@
+# Angular / Node
 node_modules/
-build/
 dist/
-coverage/
-.DS_Store
-*.log
+.angular/
+
+# Local secrets & runtime data
 .env*
 !.env.example
 !.env.homelab.example
 .config/brokershield/
 data/
+
+# Misc
+.DS_Store
+*.log

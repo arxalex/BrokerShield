@@ -1,15 +1,30 @@
-FROM python:3.12-slim
-
+FROM node:22-alpine AS build
 WORKDIR /app
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+COPY package.json package-lock.json* ./
+RUN npm install --no-audit --no-fund
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
 
-COPY app ./app
+FROM node:22-alpine AS runtime
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=8000
 
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+COPY package.json package-lock.json* ./
+RUN npm install --omit=dev --no-audit --no-fund && chown -R appuser:appgroup /app
+
+COPY --from=build --chown=appuser:appgroup /app/dist ./dist
+COPY --chown=appuser:appgroup init.sql ./init.sql
+
+USER appuser
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:8000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["node", "dist/index.js"]

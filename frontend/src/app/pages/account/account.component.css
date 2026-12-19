@@ -1,0 +1,21 @@
+.account-panel {
+  max-width: 720px;
+}
+
+.vault-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.vault-subtitle {
+  margin-bottom: 12px;
+}
+
+.clear-btn {
+  margin-left: 6px;
+}
+
+.save-row {
+  margin-top: 4px;
+}

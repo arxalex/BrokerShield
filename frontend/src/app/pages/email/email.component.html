@@ -1,0 +1,110 @@
+<div class="page-header">
+  <div>
+    <h2>Email Delivery &amp; Replies</h2>
+    <p class="page-subtitle">Configure outbound SMTP and automatic IMAP reply polling.</p>
+  </div>
+</div>
+
+@if (settings; as cfg) {
+  <div class="panel email-panel">
+    <div class="form-grid">
+      <label class="field">Delivery Mode
+        <select [(ngModel)]="cfg.mode">
+          <option value="provider">Email Provider</option>
+          <option value="host_server">Host Mail Server</option>
+          <option value="container_mailserver">Container Mail Server</option>
+        </select>
+      </label>
+
+      @if (cfg.mode === 'provider') {
+        <label class="field">Provider Preset
+          <select [(ngModel)]="cfg.providerKey" (change)="applyPreset(cfg.providerKey)">
+            <option value="gmail">Gmail</option>
+            <option value="fastmail">Fastmail</option>
+            <option value="proton_bridge">Proton Mail Bridge</option>
+            <option value="outlook">Outlook / Microsoft 365</option>
+            <option value="zoho">Zoho Mail</option>
+            <option value="custom">Custom SMTP / IMAP</option>
+          </select>
+        </label>
+      }
+
+      <label class="field">SMTP Host
+        <input [(ngModel)]="cfg.smtpHost" placeholder="smtp.gmail.com" />
+      </label>
+      <label class="field">SMTP Port / Security
+        <div class="port-row">
+          <input type="number" [(ngModel)]="cfg.smtpPort" class="port-input" />
+          <select [(ngModel)]="cfg.smtpSecurity" class="security-select">
+            <option value="STARTTLS">STARTTLS</option>
+            <option value="SSL_TLS">SSL / TLS</option>
+            <option value="NONE">None</option>
+          </select>
+        </div>
+      </label>
+      <label class="field">SMTP Username
+        <input [(ngModel)]="cfg.smtpUsername" placeholder="you&#64;domain.com" />
+      </label>
+      <label class="field">SMTP Password / App Password {{ cfg.hasPassword ? '(saved)' : '' }}
+        <input type="password" [(ngModel)]="smtpPasswordInput" placeholder="Leave blank to keep existing" autocomplete="off" />
+      </label>
+      <label class="field">IMAP Host
+        <input [(ngModel)]="cfg.imapHost" placeholder="imap.gmail.com" />
+      </label>
+      <label class="field">IMAP Port / Security
+        <div class="port-row">
+          <input type="number" [(ngModel)]="cfg.imapPort" class="port-input" />
+          <select [(ngModel)]="cfg.imapSecurity" class="security-select">
+            <option value="SSL_TLS">SSL / TLS</option>
+            <option value="STARTTLS">STARTTLS</option>
+            <option value="NONE">None</option>
+          </select>
+        </div>
+      </label>
+      <label class="field">IMAP Folder
+        <input [(ngModel)]="cfg.imapFolder" placeholder="INBOX" />
+      </label>
+      <label class="field">IMAP Poll Interval (min)
+        <input type="number" [(ngModel)]="cfg.imapPollMinutes" min="5" max="1440" />
+      </label>
+      <label class="field">Batch Delay (seconds)
+        <input type="number" [(ngModel)]="cfg.batchDelaySeconds" min="2" max="600" />
+      </label>
+      <label class="field">Daily Send Limit
+        <input type="number" [(ngModel)]="cfg.dailySendLimit" min="1" max="500" />
+      </label>
+    </div>
+
+    @if (cfg.mode === 'container_mailserver') {
+      <div class="panel-subtle form-grid">
+        <label class="field">Domain
+          <input [(ngModel)]="cfg.containerDomain" placeholder="privacy.example.com" />
+        </label>
+        <label class="field">Mail Hostname
+          <input [(ngModel)]="cfg.containerHostname" placeholder="mail.privacy.example.com" />
+        </label>
+        <label class="field">DKIM Selector
+          <input [(ngModel)]="cfg.containerDkimSelector" placeholder="bs2026" />
+        </label>
+        <div class="container-toggles">
+          <label class="toggle-item">
+            <input type="checkbox" [(ngModel)]="cfg.containerEnableSpfDkim" /> SPF / DKIM
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" [(ngModel)]="cfg.containerEnableImap" /> IMAP
+          </label>
+        </div>
+      </div>
+    }
+
+    <div class="actions">
+      <button (click)="testEmail()" [disabled]="testingEmail()">
+        {{ testingEmail() ? 'Testing...' : 'Test SMTP' }}
+      </button>
+      <button (click)="checkReplies()" [disabled]="state.checkingReplies()">
+        {{ state.checkingReplies() ? 'Checking...' : 'Check Replies Now' }}
+      </button>
+      <button class="btn-primary" (click)="saveEmail()">Save Settings</button>
+    </div>
+  </div>
+}

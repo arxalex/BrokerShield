@@ -1,0 +1,33 @@
+@if (notifications.toasts().length > 0) {
+  <div class="toast-stack" aria-live="polite" aria-label="Notifications">
+    @for (toast of notifications.toasts(); track toast.id) {
+      <div
+        class="toast-item"
+        [attr.data-level]="toast.level"
+        [attr.role]="toast.level === 'error' || toast.level === 'warning' ? 'alert' : 'status'"
+        (mouseenter)="notifications.pause(toast.id)"
+        (mouseleave)="notifications.resume(toast.id)"
+      >
+        <span class="toast-dot" aria-hidden="true"></span>
+        <div class="toast-body">
+          @if (toast.title) {
+            <div class="toast-title">{{ toast.title }}</div>
+            <div class="toast-message has-title">{{ toast.message }}</div>
+          } @else {
+            <div class="toast-message">{{ toast.message }}</div>
+          }
+        </div>
+        <button
+          type="button"
+          class="toast-close"
+          aria-label="Dismiss notification"
+          (click)="notifications.dismiss(toast.id)"
+        >
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+}

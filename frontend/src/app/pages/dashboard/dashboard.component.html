@@ -1,0 +1,179 @@
+<div class="page-header">
+  <div>
+    <h2>Dashboard</h2>
+    <p class="page-subtitle">Statutory data broker removals and correspondence tracking.</p>
+  </div>
+  <div class="actions">
+    <button (click)="runScan()" [disabled]="state.scanning()">
+      {{ state.scanning() ? 'Scanning...' : 'Scan Brokers' }}
+    </button>
+    <button (click)="checkReplies()" [disabled]="state.checkingReplies()">
+      {{ state.checkingReplies() ? 'Checking...' : 'Check Replies' }}
+    </button>
+    @if (state.queuedCount() > 0) {
+      <button class="btn-primary" (click)="sendAllQueued()">Send Queued ({{ state.queuedCount() }})</button>
+    }
+    <button (click)="chaseQuiet()">Chase Quiet</button>
+    <button (click)="exportAuditCsv()" [disabled]="state.requests().length === 0">Export CSV</button>
+  </div>
+</div>
+
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-label">Tracked Requests</div>
+    <div class="metric-value">{{ state.requests().length }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Queued to Send</div>
+    <div class="metric-value">{{ state.queuedCount() }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Confirmed Removed</div>
+    <div class="metric-value">{{ state.removedCount() }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Open Breach Exposures</div>
+    <div class="metric-value">{{ state.openBreachCount() }}</div>
+  </div>
+</div>
+
+<div class="panel">
+  @if (state.requests().length === 0) {
+    <p class="muted empty-copy">No broker removal requests queued yet.</p>
+    <button class="btn-primary" (click)="runScan()" [disabled]="state.scanning()">
+      {{ state.scanning() ? 'Scanning...' : 'Start Broker Scan' }}
+    </button>
+  } @else {
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Broker</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th>History</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (req of state.requests(); track req.id) {
+            <tr>
+              <td><code>{{ req.referenceId }}</code></td>
+              <td>{{ state.brokerName(req.brokerId) }}</td>
+              <td>
+                <span
+                  [class.text-ok]="req.status === 'confirmed_removed'"
+                  [class.text-danger]="req.status === 'queued' && req.lastError"
+                >
+                  {{ req.status === 'queued' && req.lastError ? 'Send Failed' : formatStatus(req.status) }}
+                </span>
+                @if (req.lastError) {
+                  <div class="muted error-line">{{ req.lastError }}</div>
+                }
+              </td>
+              <td>{{ req.deadlineAt ? req.deadlineAt.slice(0, 10) : '—' }}</td>
+              <td>{{ req.correspondence?.length ?? 0 }} events</td>
+              <td class="actions">
+                @if (req.status === 'queued') {
+                  <button class="btn-sm" (click)="sendNow(req.id)">{{ req.lastError ? 'Retry' : 'Send' }}</button>
+                }
+                @if (req.status !== 'confirmed_removed') {
+                  <button class="btn-sm" (click)="markRemoved(req.id)">Mark Removed</button>
+                }
+                <button class="btn-sm" (click)="openDetails(req)">Details</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (selectedRequest(); as req) {
+  <div class="modal-backdrop" (click)="closeDetails()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="page-header modal-header">
+        <div>
+          <h3 class="modal-title">{{ state.brokerName(req.brokerId) }}</h3>
+          <div class="muted">Reference <code>{{ req.referenceId }}</code> · Status: {{ formatStatus(req.status) }}</div>
+        </div>
+        <button class="btn-sm" (click)="closeDetails()">Close</button>
+      </div>
+
+      <div class="preview-card panel-subtle">
+        <div class="preview-header">
+          <strong>{{ req.status === 'queued' ? 'Message Preview (Not Sent Yet)' : 'Initial Request Message' }}</strong>
+          @if (messagePreview()) {
+            <div class="actions">
+              <button class="btn-sm" type="button" (click)="copyPreview()">Copy Message</button>
+              @if (req.status === 'queued') {
+                <button class="btn-primary btn-sm" type="button" (click)="sendNow(req.id)">
+                  {{ req.lastError ? 'Retry Send' : 'Send Now' }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if (loadingPreview()) {
+          <p class="muted no-margin">Loading message preview...</p>
+        } @else {
+          @if (messagePreview(); as p) {
+            <div class="preview-meta">
+              <div><span class="meta-label">From:</span> <code>{{ p.fromEmail }}</code></div>
+              <div><span class="meta-label">To:</span> <code>{{ p.toEmail }}</code></div>
+              <div><span class="meta-label">Subject:</span> <strong>{{ p.subject }}</strong></div>
+            </div>
+            <div class="preview-body">{{ p.body }}</div>
+          } @else {
+            <p class="muted no-margin">Message preview unavailable.</p>
+          }
+        }
+      </div>
+
+      @if ((req.correspondence?.length ?? 0) > 0) {
+        <div class="history-heading">Correspondence History</div>
+        @for (ev of req.correspondence ?? []; track ev.id) {
+          <div class="panel-subtle event-card">
+            <div class="event-meta">
+              <strong>{{ ev.direction.toUpperCase() }} — {{ ev.subject }}</strong>
+              <span class="muted">{{ ev.timestamp.slice(0, 16).replace('T', ' ') }}</span>
+            </div>
+            <div class="event-body">{{ ev.body }}</div>
+          </div>
+        }
+      }
+
+      @if (req.status !== 'confirmed_removed') {
+        <div class="rebuttal-section">
+          <label class="field field-spaced">Paste Broker Reply to Classify &amp; Draft Rebuttal
+            <textarea [(ngModel)]="replyTextToClassify" rows="3" placeholder="Paste an email reply from the broker..."></textarea>
+          </label>
+          <div class="actions field-spaced">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="applyReplyClassification" /> Log reply &amp; update status
+            </label>
+            <button class="btn-sm" (click)="classifyReply()" [disabled]="replyTextToClassify.trim().length < 5">
+              Classify Reply
+            </button>
+          </div>
+          @if (classifiedReplySummary(); as summary) {
+            <div class="notice ok field-spaced">
+              <strong>{{ summary.label }}</strong> — {{ summary.plainExplanation }}
+            </div>
+          }
+          <label class="field field-spaced">Send Rebuttal / Follow-Up
+            <textarea [(ngModel)]="rebuttalBody" rows="4" placeholder="Draft statutory rebuttal..."></textarea>
+          </label>
+          <div class="actions">
+            <button class="btn-primary btn-sm" (click)="sendRebuttal()" [disabled]="rebuttalBody.trim().length < 10">
+              Send Rebuttal
+            </button>
+            <button class="btn-sm" (click)="markRemoved(req.id)">Mark Removed</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

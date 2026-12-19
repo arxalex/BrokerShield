@@ -1,0 +1,30 @@
+.protection-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.step-checkbox {
+  margin-top: 3px;
+}
+
+.step-title {
+  font-weight: 500;
+}
+
+.step-done {
+  text-decoration: line-through;
+}
+
+.priority-tag {
+  font-size: 11.5px;
+  margin-left: 6px;
+}
+
+@media (max-width: 600px) {
+  .protection-metrics {
+    grid-template-columns: 1fr;
+  }
+}
