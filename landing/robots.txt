@@ -1,5 +1,3 @@
-# Replace https://example.github.io/brokershield with your live GitHub Pages URL.
-
 User-agent: *
 Allow: /
 
@@ -32,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://example.github.io/brokershield/sitemap.xml
+Sitemap: https://apps.arxalex.com/BrokerShield/sitemap.xml

@@ -2,7 +2,8 @@
 
 > Self-hosted multi-account data broker removal and breach monitoring console for households and home labs.
 > Author site: https://arxalex.com
-> Canonical URL (replace with your GitHub Pages domain): https://example.github.io/brokershield/
+> Repository: https://github.com/arxalex/BrokerShield
+> Canonical URL: https://apps.arxalex.com/BrokerShield/
 
 ## Summary
 
@@ -23,7 +24,7 @@ It uses:
   - Identity Graph: 8
   - B2B Intelligence: 7
   - Risk & Background: 6
-- Supports custom broker entries and optional remote JSON syncing via `BROKERS_SYNC_URL`.
+- Supports custom broker entries and optional remote JSON syncing via `BROKERS_SYNC_URL` (e.g. `https://raw.githubusercontent.com/arxalex/BrokerShield/main/brokers.json`).
 - Live directory scans classify outcomes honestly:
   - **Listing Found**: Automated scan detected a matching listing.
   - **Manual Check**: Bot-protected or interactive site requiring manual browser verification.
@@ -76,12 +77,12 @@ Open `http://localhost:8080`.
 
 ### Prebuilt GHCR Multi-Arch Images
 GitHub Actions builds and publishes `linux/amd64` and `linux/arm64` images with build provenance attestations:
-- `ghcr.io/<owner>/brokershield-backend:latest`
-- `ghcr.io/<owner>/brokershield-frontend:latest`
+- `ghcr.io/arxalex/brokershield-backend:latest`
+- `ghcr.io/arxalex/brokershield-frontend:latest`
 
 ```bash
-export BROKERSHIELD_BACKEND_IMAGE=ghcr.io/<owner>/brokershield-backend:latest
-export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/<owner>/brokershield-frontend:latest
+export BROKERSHIELD_BACKEND_IMAGE=ghcr.io/arxalex/brokershield-backend:latest
+export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/arxalex/brokershield-frontend:latest
 docker compose --env-file ~/.config/brokershield/.env pull backend frontend
 docker compose --env-file ~/.config/brokershield/.env up -d --no-build
 ```

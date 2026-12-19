@@ -6,10 +6,11 @@ BrokerShield runs inside Docker Compose on your own hardware or home lab. It hel
 
 ## Documentation & Discovery
 
-- [Landing Page](https://example.github.io/brokershield/): Overview, privacy boundaries, Docker Compose deployment modes, and FAQ.
-- [Full Reference (llms-full.txt)](https://example.github.io/brokershield/llms-full.txt): Detailed factual documentation covering architecture, broker categories, privacy laws, external APIs, environment variables, and security guarantees.
-- [Sitemap](https://example.github.io/brokershield/sitemap.xml): XML sitemap of static GitHub Pages resources.
-- [Robots Policy](https://example.github.io/brokershield/robots.txt): Crawl permissions for search engines and AI retrievers.
+- [Landing Page](https://apps.arxalex.com/BrokerShield/): Overview, privacy boundaries, Docker Compose deployment modes, and FAQ.
+- [Full Reference (llms-full.txt)](https://apps.arxalex.com/BrokerShield/llms-full.txt): Detailed factual documentation covering architecture, broker categories, privacy laws, external APIs, environment variables, and security guarantees.
+- [Source Repository](https://github.com/arxalex/BrokerShield): Source code, Docker Compose configuration, and GitHub Actions workflows.
+- [Sitemap](https://apps.arxalex.com/BrokerShield/sitemap.xml): XML sitemap of static GitHub Pages resources.
+- [Robots Policy](https://apps.arxalex.com/BrokerShield/robots.txt): Crawl permissions for search engines and AI retrievers.
 
 ## Key Facts
 
@@ -18,9 +19,10 @@ BrokerShield runs inside Docker Compose on your own hardware or home lab. It hel
 - **Privacy Laws Supported**: CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, LGPD.
 - **Breach Lookups**: XposedOrNot, LeakCheck, Hudson Rock, HIBP k-anonymity password check, plus offline browser-only dump text scanning.
 - **Auth & Encryption**: 15-minute HS256 JWT access tokens, rotating 7-day SHA-256-hashed `HttpOnly` refresh cookies, AES-256-GCM encrypted SMTP/IMAP passwords, salted SHA-256 hashes for sensitive IDs.
-- **Container Images**: Multi-arch (`linux/amd64`, `linux/arm64`) published to GitHub Container Registry via GitHub Actions.
+- **Container Images**: Multi-arch (`linux/amd64`, `linux/arm64`) published to `ghcr.io/arxalex/brokershield-backend` and `ghcr.io/arxalex/brokershield-frontend`.
 
 ## Maintainer & Attribution
 
 - [arxalex.com](https://arxalex.com): Project author website.
+- [arxalex/BrokerShield](https://github.com/arxalex/BrokerShield): GitHub repository.
 - [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers): Original inspiration.

@@ -9,7 +9,7 @@
   <meta name="author" content="BrokerShield / arxalex.com" />
   <meta name="theme-color" content="#161618" />
 
-  <link rel="canonical" href="https://example.github.io/brokershield/" />
+  <link rel="canonical" href="https://apps.arxalex.com/BrokerShield/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
   <link rel="alternate" type="text/plain" title="LLM Summary" href="llms.txt" />
@@ -20,8 +20,8 @@
   <meta property="og:site_name" content="BrokerShield Home Lab" />
   <meta property="og:title" content="BrokerShield Home Lab — Self-Hosted Data Broker Removal" />
   <meta property="og:description" content="Run your own household data broker removal, statutory email enforcement, and breach monitoring console with Docker and PostgreSQL." />
-  <meta property="og:url" content="https://example.github.io/brokershield/" />
-  <meta property="og:image" content="https://example.github.io/brokershield/assets/og-cover.jpg" />
+  <meta property="og:url" content="https://apps.arxalex.com/BrokerShield/" />
+  <meta property="og:image" content="https://apps.arxalex.com/BrokerShield/assets/og-cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1408" />
   <meta property="og:image:height" content="768" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BrokerShield Home Lab — Self-Hosted Data Broker Removal" />
   <meta name="twitter:description" content="Automate data broker opt-out emails, track IMAP replies, and monitor breaches from your own Docker home lab." />
-  <meta name="twitter:image" content="https://example.github.io/brokershield/assets/og-cover.jpg" />
+  <meta name="twitter:image" content="https://apps.arxalex.com/BrokerShield/assets/og-cover.jpg" />
   <meta name="twitter:image:alt" content="Minimal matte black aluminum geometric shield resting on layered frosted acrylic sheets" />
 
   <!-- Fonts -->
@@ -52,7 +52,9 @@
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, macOS, Windows (Docker Compose)",
         "softwareVersion": "1.0",
-        "url": "https://example.github.io/brokershield/",
+        "url": "https://apps.arxalex.com/BrokerShield/",
+        "downloadUrl": "https://github.com/arxalex/BrokerShield",
+        "codeRepository": "https://github.com/arxalex/BrokerShield",
         "author": {
           "@type": "Person",
           "name": "arxalex",
@@ -455,9 +457,8 @@ docker compose --env-file ~/.config/brokershield/.env up -d --build</code></pre>
           </div>
 
           <div class="code-panel" role="tabpanel" id="panel-ghcr" aria-labelledby="tab-ghcr" hidden>
-<pre><code id="code-ghcr"># Replace &lt;owner&gt; with your lowercase GitHub username or org
-export BROKERSHIELD_BACKEND_IMAGE=ghcr.io/&lt;owner&gt;/brokershield-backend:latest
-export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/&lt;owner&gt;/brokershield-frontend:latest
+<pre><code id="code-ghcr">export BROKERSHIELD_BACKEND_IMAGE=ghcr.io/arxalex/brokershield-backend:latest
+export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/arxalex/brokershield-frontend:latest
 
 docker compose --env-file ~/.config/brokershield/.env pull backend frontend
 docker compose --env-file ~/.config/brokershield/.env up -d --no-build</code></pre>
@@ -599,6 +600,7 @@ docker compose \
         </div>
         <div class="footer-col">
           <h4>Project</h4>
+          <a href="https://github.com/arxalex/BrokerShield" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://arxalex.com" target="_blank" rel="noopener noreferrer">arxalex.com</a>
           <a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener noreferrer">f-ck_data_brokers</a>
         </div>

@@ -14,7 +14,7 @@
   <div class="panel sync-row">
     <input
       [(ngModel)]="syncUrl"
-      [placeholder]="state.githubSyncUrl() || 'https://raw.githubusercontent.com/owner/repo/main/brokers.json'"
+      [placeholder]="state.githubSyncUrl() || 'https://raw.githubusercontent.com/arxalex/BrokerShield/main/brokers.json'"
       class="sync-input"
     />
     <button class="btn-primary" type="button" (click)="syncBrokers()">Sync GitHub JSON</button>

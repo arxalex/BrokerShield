@@ -1,6 +1,6 @@
 # BrokerShield Home Lab
 
-Self-hosted multi-account data broker removal service built with **Angular 19**, **Hono (TypeScript / Node.js 22)**, and **PostgreSQL 16**, based on [`gary23w/f-ck_data_brokers`](https://github.com/gary23w/f-ck_data_brokers).
+Self-hosted multi-account data broker removal service built with **Angular 19**, **Hono (TypeScript / Node.js 22)**, and **PostgreSQL 16**. Repository: [`arxalex/BrokerShield`](https://github.com/arxalex/BrokerShield) · Docs / Landing: [`apps.arxalex.com/BrokerShield`](https://apps.arxalex.com/BrokerShield/) · Based on [`gary23w/f-ck_data_brokers`](https://github.com/gary23w/f-ck_data_brokers).
 
 ## Structure
 
