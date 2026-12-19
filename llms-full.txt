@@ -1,0 +1,126 @@
+# BrokerShield Home Lab — Full Technical & Privacy Reference
+
+> Self-hosted multi-account data broker removal and breach monitoring console for households and home labs.
+> Author site: https://arxalex.com
+> Repository: https://github.com/arxalex/BrokerShield
+> Canonical URL: https://apps.arxalex.com/BrokerShield/
+
+## Summary
+
+BrokerShield Home Lab is a Docker-first, self-hosted privacy operations console. Instead of sending family names, email aliases, addresses, and government IDs to a commercial third-party data-removal subscription, households run BrokerShield on their own Linux/macOS/Windows server, Raspberry Pi, or NAS.
+
+It uses:
+- **Frontend**: Angular 19 SPA served by nginx (`frontend/`, default host port `8080` -> `80`).
+- **Backend**: Hono TypeScript API on Node.js 22 (`backend/`, default host port `8000`).
+- **Database**: PostgreSQL 16 Alpine (`postgres`, initialized via `backend/init.sql`).
+- **Optional Mail Server**: `ghcr.io/docker-mailserver/docker-mailserver:latest` enabled via `--profile mailserver`.
+
+## Core Capabilities
+
+### 1. Data Broker Catalog & Directory Scanning
+- Includes **56 pre-seeded data brokers** in `brokers.json`:
+  - People Search: 25
+  - Consumer Marketing: 10
+  - Identity Graph: 8
+  - B2B Intelligence: 7
+  - Risk & Background: 6
+- Supports custom broker entries and optional remote JSON syncing via `BROKERS_SYNC_URL` (e.g. `https://raw.githubusercontent.com/arxalex/BrokerShield/main/brokers.json`).
+- Live directory scans classify outcomes honestly:
+  - **Listing Found**: Automated scan detected a matching listing.
+  - **Manual Check**: Bot-protected or interactive site requiring manual browser verification.
+  - **Direct Request**: Private B2B / identity-graph broker accepting direct statutory email requests.
+  - **Not Found / Scan Error**: Explicit non-ambiguous status reporting.
+
+### 2. Statutory Deletion Requests & Email Enforcement
+- Generates jurisdiction-specific deletion emails and statutory rebuttal drafts for 8 legal frameworks:
+  1. California Consumer Privacy Act (CCPA / CPRA)
+  2. General Data Protection Regulation (GDPR)
+  3. UK GDPR & Data Protection Act 2018
+  4. Texas Data Privacy and Security Act (TDPSA)
+  5. Oregon Consumer Privacy Act (OCPA)
+  6. Virginia Consumer Data Protection Act (VCDPA)
+  7. PIPEDA (Canada)
+  8. Lei Geral de Proteção de Dados (LGPD, Brazil)
+- Message preview before sending (`From`, `To`, `Subject`, full body).
+- Tracks statutory response deadlines and flags overdue requests for follow-up chasers.
+- Read-only IMAP polling using `BODY.PEEK[]` keeps mailbox unread flags intact while classifying broker replies (confirmations, denials, excessive ID requests).
+
+### 3. Breach Monitoring & Local Check
+- **Online lookups** (triggered by the user):
+  - **XposedOrNot**: Public breach lookups for email addresses.
+  - **LeakCheck**: Lookups for emails, aliases/usernames (up to 15 aliases per profile), names, phone numbers, and IPv4 addresses.
+  - **Hudson Rock**: Infostealer log exposure checks.
+  - **Have I Been Pwned (k-anonymity)**: Sends only the first 5 characters of a SHA-1 password hash; matching happens locally.
+- **Offline Local Check**:
+  - Runs 100% inside browser memory.
+  - Allows pasting dump text to check against email, aliases, name, phone, optional street address, optional date of birth, and hashed sensitive IDs without sending pasted text over the network.
+
+### 4. Zero-Plaintext Sensitive Vault & Authentication
+- SSN, passport, and government ID numbers are never stored in plaintext and never transmitted to external APIs. They are stored as salted SHA-256 hashes with masked display hints.
+- Household multi-user accounts support `admin` and `member` roles.
+- Authentication uses 15-minute HS256 JWT access tokens (`JWT_SECRET`, or HMAC derived from `ENCRYPTION_KEY`) and 7-day rotating refresh tokens stored as SHA-256 hashes in PostgreSQL (`bs_refresh` `HttpOnly; SameSite=Lax; Path=/api/auth` cookie).
+- SMTP and IMAP app passwords are encrypted at rest with AES-256-GCM using `ENCRYPTION_KEY`.
+- Per-account Identity Protection & Credit Freeze checklist is available on the dedicated `/protection` page.
+
+## Deployment Modes
+
+### Quick Start (Build Locally with Docker Compose)
+```bash
+mkdir -p ~/.config/brokershield
+cp .env.homelab.example ~/.config/brokershield/.env
+# Generate a 64-hex key:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+# Edit ~/.config/brokershield/.env to set POSTGRES_PASSWORD and ENCRYPTION_KEY
+docker compose --env-file ~/.config/brokershield/.env up -d --build
+```
+Open `http://localhost:8080`.
+
+### Prebuilt GHCR Multi-Arch Images
+GitHub Actions builds and publishes `linux/amd64` and `linux/arm64` images with build provenance attestations:
+- `ghcr.io/arxalex/brokershield-backend:latest`
+- `ghcr.io/arxalex/brokershield-frontend:latest`
+
+```bash
+export BROKERSHIELD_BACKEND_IMAGE=ghcr.io/arxalex/brokershield-backend:latest
+export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/arxalex/brokershield-frontend:latest
+docker compose --env-file ~/.config/brokershield/.env pull backend frontend
+docker compose --env-file ~/.config/brokershield/.env up -d --no-build
+```
+
+### Optional Bundled Mail Server
+```bash
+docker compose --env-file ~/.config/brokershield/.env --profile mailserver up -d --build
+```
+Exposes ports `25`, `465`, `587`, and `993` and stores state in `~/.config/brokershield/mailserver/`.
+
+## Key Environment Variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `BROKERSHIELD_CONFIG_DIR` | No (default `~/.config/brokershield`) | Host directory for `.env`, Postgres data, and mailserver state |
+| `POSTGRES_DB` | No (default `brokershield`) | PostgreSQL database name |
+| `POSTGRES_USER` | No (default `brokershield`) | PostgreSQL username |
+| `POSTGRES_PASSWORD` | Yes | PostgreSQL password |
+| `ENCRYPTION_KEY` | Yes | 64-hex AES-256-GCM key for encrypting SMTP/IMAP passwords |
+| `JWT_SECRET` | No | Optional dedicated HS256 JWT signing secret |
+| `FRONTEND_PORT` | No (default `8080`) | Host port serving the Angular nginx UI |
+| `BACKEND_PORT` | No (default `8000`) | Host port serving the Hono API |
+| `CORS_ORIGINS` | No (default `http://localhost:8080`) | Allowed browser origin(s) |
+| `DEFAULT_MAIL_MODE` | No (default `provider`) | `provider`, `host_server`, or `container_mailserver` |
+| `BROKERS_SYNC_URL` | No | Optional raw JSON URL for syncing broker updates |
+| `MAILSERVER_DOMAIN` / `MAILSERVER_HOSTNAME` | Only with `--profile mailserver` | Domain and FQDN for bundled mail server |
+| `TZ` | No (default `UTC`) | Container timezone |
+
+## Frequently Asked Questions
+
+**Do sensitive IDs like SSN or passport numbers ever leave my server?**
+No. They are stored as salted SHA-256 hashes with masked hints, never sent to external breach APIs, and local dump matching runs exclusively in browser memory.
+
+**Which external services are contacted during online breach checks?**
+XposedOrNot (emails), LeakCheck (emails, aliases/usernames, names, phones, IPv4), Hudson Rock (infostealer logs), and HIBP k-anonymity (first 5 chars of SHA-1 password hash only).
+
+**Do I need to run my own mail server?**
+No. Standard provider SMTP/IMAP works out of the box with AES-256-GCM encrypted credentials. Self-hosted `docker-mailserver` is optional via `--profile mailserver`.
+
+**How does GitHub Actions build Docker images?**
+`.github/workflows/docker-publish.yml` runs backend tests, builds Angular, validates `docker-compose.yml`, and pushes multi-arch `amd64`/`arm64` images for backend and frontend to GHCR (plus optional Docker Hub) with build provenance attestations.

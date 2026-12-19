@@ -1,0 +1,27 @@
+# BrokerShield Home Lab
+
+> Self-hosted multi-account data broker removal, statutory deletion email automation, and breach monitoring console built with Angular 19, Hono (TypeScript / Node.js 22), and PostgreSQL 16.
+
+BrokerShield runs inside Docker Compose on your own hardware or home lab. It helps households discover exposure across 56 pre-seeded data brokers, send legal opt-out notices through their own SMTP provider or bundled mail server, track replies read-only over IMAP, and monitor breaches without storing SSN, passport, or government ID numbers in plaintext.
+
+## Documentation & Discovery
+
+- [Landing Page](https://apps.arxalex.com/BrokerShield/): Overview, privacy boundaries, Docker Compose deployment modes, and FAQ.
+- [Full Reference (llms-full.txt)](https://apps.arxalex.com/BrokerShield/llms-full.txt): Detailed factual documentation covering architecture, broker categories, privacy laws, external APIs, environment variables, and security guarantees.
+- [Source Repository](https://github.com/arxalex/BrokerShield): Source code, Docker Compose configuration, and GitHub Actions workflows.
+- [Sitemap](https://apps.arxalex.com/BrokerShield/sitemap.xml): XML sitemap of static GitHub Pages resources.
+- [Robots Policy](https://apps.arxalex.com/BrokerShield/robots.txt): Crawl permissions for search engines and AI retrievers.
+
+## Key Facts
+
+- **Stack**: Angular 19 frontend (nginx), Hono TypeScript backend (Node.js 22), PostgreSQL 16, optional `docker-mailserver` profile.
+- **Pre-seeded Brokers**: 56 total (25 People Search, 10 Consumer Marketing, 8 Identity Graph, 7 B2B Intelligence, 6 Risk & Background).
+- **Privacy Laws Supported**: CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, LGPD.
+- **Breach Lookups**: XposedOrNot, LeakCheck, Hudson Rock, HIBP k-anonymity password check, plus offline browser-only dump text scanning.
+- **Auth & Encryption**: 15-minute HS256 JWT access tokens, rotating 7-day SHA-256-hashed `HttpOnly` refresh cookies, AES-256-GCM encrypted SMTP/IMAP passwords, salted SHA-256 hashes for sensitive IDs.
+- **Container Images**: Multi-arch (`linux/amd64`, `linux/arm64`) published to `ghcr.io/arxalex/brokershield-backend` and `ghcr.io/arxalex/brokershield-frontend`.
+
+## Maintainer & Attribution
+
+- [arxalex.com](https://arxalex.com): Project author website.
+- [arxalex/BrokerShield](https://github.com/arxalex/BrokerShield): GitHub repository.
