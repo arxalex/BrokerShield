@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BrokerShield Home Lab — Self-Hosted Data Broker Removal</title>
-  <meta name="description" content="Self-hosted Docker stack to automate data broker removals, monitor breaches, and protect household identities with zero plaintext sensitive IDs." />
+  <meta name="description" content="Private, self-hosted app to remove your household from data brokers, send opt-out emails, track replies, and monitor breach exposure on your own hardware." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="author" content="BrokerShield / arxalex.com" />
   <meta name="theme-color" content="#161618" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BrokerShield Home Lab" />
   <meta property="og:title" content="BrokerShield Home Lab — Self-Hosted Data Broker Removal" />
-  <meta property="og:description" content="Run your own household data broker removal, statutory email enforcement, and breach monitoring console with Docker and PostgreSQL." />
+  <meta property="og:description" content="Remove your household from data brokers, send legal opt-out requests from your own email, and monitor breach exposure on hardware you own." />
   <meta property="og:url" content="https://apps.arxalex.com/BrokerShield/" />
   <meta property="og:image" content="https://apps.arxalex.com/BrokerShield/assets/og-cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -30,7 +30,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BrokerShield Home Lab — Self-Hosted Data Broker Removal" />
-  <meta name="twitter:description" content="Automate data broker opt-out emails, track IMAP replies, and monitor breaches from your own Docker home lab." />
+  <meta name="twitter:description" content="Remove your household from data brokers and monitor breaches privately from your own server." />
   <meta name="twitter:image" content="https://apps.arxalex.com/BrokerShield/assets/og-cover.jpg" />
   <meta name="twitter:image:alt" content="Minimal matte black aluminum geometric shield resting on layered frosted acrylic sheets" />
 
@@ -60,21 +60,20 @@
           "name": "arxalex",
           "url": "https://arxalex.com"
         },
-        "description": "Self-hosted multi-account data broker removal, statutory deletion email automation, and breach monitoring console built with Angular 19, Hono TypeScript, and PostgreSQL 16.",
+        "description": "Self-hosted multi-account data broker removal, legal deletion email automation, and breach monitoring console built to run privately on your own hardware.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
         "featureList": [
-          "56 pre-seeded data brokers across People Search, Consumer Marketing, Identity Graph, B2B Intelligence, and Risk & Background",
-          "Live directory scanning with clear Listing Found, Manual Check, and Direct Request classifications",
-          "Statutory deletion email generator covering CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, and LGPD",
-          "SMTP sending and read-only IMAP reply tracking with reply classification and statutory rebuttal drafts",
-          "Multi-source breach monitoring using XposedOrNot, LeakCheck, Hudson Rock, and HIBP k-anonymity password checks",
-          "Zero-plaintext sensitive ID vault (salted SHA-256 hashes) and 100% browser-local dump text scanner",
-          "Household multi-user accounts with admin/member roles, 15-minute HS256 JWTs, and rotating HttpOnly refresh tokens",
-          "AES-256-GCM encrypted SMTP and IMAP credentials with optional containerized docker-mailserver"
+          "56 pre-seeded data brokers across people search, marketing, identity graphs, B2B, and background checks",
+          "Clear scan results showing confirmed listings, manual checks, and direct removal requests",
+          "Legal deletion email templates covering CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, and LGPD",
+          "Automatic reply tracking with read-only inbox access and follow-up drafts",
+          "Breach monitoring across XposedOrNot, LeakCheck, Hudson Rock, and Have I Been Pwned password checks",
+          "Private sensitive ID storage and offline browser-only breach text checking",
+          "Separate household accounts with encrypted email credentials and optional self-hosted mail server"
         ]
       },
       {
@@ -85,7 +84,7 @@
             "name": "Do sensitive IDs like SSN or passport numbers ever leave my server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. SSN, passport, and government ID numbers are never stored in plaintext and never sent to external breach APIs. They are stored as salted SHA-256 hashes with masked display hints, and pasted breach dump checks run strictly in local browser memory."
+              "text": "No. Sensitive numbers like SSN, passport, or government IDs are never saved in readable form and never sent to external breach services. Offline checks against leaked text stay entirely inside your browser."
             }
           },
           {
@@ -93,7 +92,7 @@
             "name": "Which external services are contacted during online breach checks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Online lookups query XposedOrNot for email breaches, LeakCheck for emails, usernames, names, phones, and IPv4 addresses, Hudson Rock for infostealer exposure, and Have I Been Pwned k-anonymity using only the first 5 characters of a SHA-1 password hash."
+              "text": "When you run an online scan, BrokerShield checks public breach databases including XposedOrNot, LeakCheck, and Hudson Rock. Password checks use Have I Been Pwned privacy mode so your full password is never sent."
             }
           },
           {
@@ -101,23 +100,23 @@
             "name": "Do I have to host my own mail server to send opt-out emails?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Provider mode works with standard SMTP and IMAP credentials from your existing email provider, encrypted at rest with AES-256-GCM. If you prefer full self-hosting, the optional --profile mailserver flag starts a bundled docker-mailserver container."
+              "text": "No. You can connect your regular email provider and keep those credentials encrypted on your own server. If you prefer running everything yourself, an optional mail server container is included."
             }
           },
           {
             "@type": "Question",
-            "name": "How are BrokerShield containers built and distributed?",
+            "name": "How do I install and update BrokerShield?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GitHub Actions tests the Hono backend, builds the Angular 19 frontend, validates docker-compose.yml, and publishes multi-architecture linux/amd64 and linux/arm64 Docker images for both services to GitHub Container Registry (GHCR) with build provenance attestations."
+              "text": "BrokerShield runs with Docker Compose on Linux, macOS, Windows, home servers, or Raspberry Pi. Prebuilt multi-architecture images are published automatically through GitHub so updates are a single pull command."
             }
           },
           {
             "@type": "Question",
-            "name": "How does IMAP reply tracking protect my inbox?",
+            "name": "Will checking for broker replies alter my email inbox?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "BrokerShield fetches messages using read-only IMAP BODY.PEEK[] commands so unread flags and mailbox contents remain unaltered. Incoming broker replies are classified locally to flag confirmations, denials, or excessive ID demands."
+              "text": "No. BrokerShield reads replies in read-only mode, so your unread markers and existing messages are left untouched. Replies are grouped locally to highlight confirmations, denials, or unnecessary ID requests."
             }
           }
         ]
@@ -141,15 +140,15 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation" id="primary-nav">
-        <a href="#capabilities">Capabilities</a>
+        <a href="#capabilities">Features</a>
         <a href="#workflow">How It Works</a>
-        <a href="#privacy">Privacy Model</a>
-        <a href="#deploy">Self-Host</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#deploy">Get Started</a>
         <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm" href="#deploy">Deploy with Docker</a>
+        <a class="btn btn-primary btn-sm" href="#deploy">Get Started</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -166,14 +165,14 @@
     <section class="hero" id="top">
       <div class="container">
         <div class="hero-copy">
-          <p class="eyebrow">Self-hosted privacy operations</p>
+          <p class="eyebrow">Private home-lab privacy app</p>
           <h1>Remove your household from data brokers, on hardware you own.</h1>
           <p class="hero-lead">
-            BrokerShield Home Lab runs inside Docker Compose with PostgreSQL 16. Scan 56 pre-seeded brokers, send statutory deletion notices via your own mail server or provider, track replies read-only, and monitor breach exposure without handing family identifiers to a third-party SaaS.
+            Scan 56 data brokers, send legal deletion requests from your own email, track replies automatically, and watch for leaked data—without handing your family's personal details to a third-party subscription service.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#deploy">Get Started with Compose</a>
-            <a class="btn btn-ghost" href="llms.txt">Read AI-Ready Spec (llms.txt)</a>
+            <a class="btn btn-primary" href="#deploy">Deploy with Docker</a>
+            <a class="btn btn-ghost" href="#workflow">See How It Works</a>
           </div>
         </div>
 
@@ -191,7 +190,7 @@
     </section>
 
     <!-- Fact Ledger -->
-    <section class="facts-strip" aria-label="Project specifications">
+    <section class="facts-strip" aria-label="Key facts">
       <div class="container">
         <dl class="facts-grid">
           <div class="fact-item">
@@ -207,7 +206,7 @@
             <dd>4</dd>
           </div>
           <div class="fact-item">
-            <dt>Plaintext SSN / IDs stored</dt>
+            <dt>Readable IDs stored</dt>
             <dd>0</dd>
           </div>
         </dl>
@@ -218,35 +217,35 @@
     <section class="section" id="capabilities">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Capabilities</p>
-          <h2>Built for repeatable removals, clear evidence, and calm daily tracking.</h2>
-          <p class="section-lead">Every feature maps directly to self-hosted Docker workflows—no subscriptions, no telemetry, and no opaque background brokers handling your IDs.</p>
+          <p class="eyebrow">Features</p>
+          <h2>Everything you need to keep personal records off broker sites.</h2>
+          <p class="section-lead">No monthly subscriptions, no trackers, and no outside company holding copies of your family's documents.</p>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card bento-wide">
             <div class="bento-body">
               <span class="index-num">01</span>
-              <h3>Broker Scanning &amp; Statutory Opt-Out Enforcement</h3>
+              <h3>Broker Scanning &amp; Legal Opt-Out Requests</h3>
               <p>
-                Scan 56 cataloged brokers across People Search (25), Consumer Marketing (10), Identity Graph (8), B2B Intelligence (7), and Risk &amp; Background (6). Results distinguish clearly between <strong>Listing Found</strong>, bot-protected <strong>Manual Check</strong>, and B2B <strong>Direct Request</strong> portals—no misleading false negatives.
+                Check 56 cataloged people-search, marketing, identity, B2B, and background-check sites. Results clearly separate <strong>Listing Found</strong>, <strong>Manual Check</strong>, and <strong>Direct Request</strong> brokers so you always know what needs action.
               </p>
               <p>
-                Preview every outgoing deletion email before sending, then enforce deadlines under CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, or LGPD. Sync catalog updates from a raw JSON URL or add custom brokers directly.
+                Review every deletion email before it goes out, with ready-made wording for CCPA/CPRA, GDPR, UK GDPR, TDPSA, OCPA, VCDPA, PIPEDA, and LGPD. Add custom brokers or refresh the catalog anytime.
               </p>
             </div>
             <div class="bento-meta-row">
               <div>
-                <span class="meta-label">Email transport</span>
-                <span class="meta-value">SMTP + read-only IMAP</span>
+                <span class="meta-label">Email support</span>
+                <span class="meta-value">Your provider or self-hosted</span>
               </div>
               <div>
-                <span class="meta-label">Reply handling</span>
-                <span class="meta-value">Classification &amp; rebuttals</span>
+                <span class="meta-label">Inbox access</span>
+                <span class="meta-value">Read-only reply tracking</span>
               </div>
               <div>
-                <span class="meta-label">Credential security</span>
-                <span class="meta-value">AES-256-GCM at rest</span>
+                <span class="meta-label">Message review</span>
+                <span class="meta-value">Preview before sending</span>
               </div>
             </div>
           </article>
@@ -264,9 +263,9 @@
             </div>
             <div class="bento-body">
               <span class="index-num">02</span>
-              <h3>Zero-Plaintext Vault &amp; Local Dump Check</h3>
+              <h3>Private ID Vault &amp; Offline Check</h3>
               <p>
-                Store SSN, passport, and government ID fingerprints strictly as salted SHA-256 hashes with masked hints. Paste leaked text—including dates of birth or street addresses—into <strong>Local Check</strong> to match purely inside browser memory.
+                Sensitive numbers like SSNs, passports, and government IDs are stored only as one-way fingerprints with masked hints. Paste leaked text—including addresses or birth dates—to check it purely inside your browser.
               </p>
             </div>
           </article>
@@ -284,9 +283,9 @@
             </div>
             <div class="bento-body">
               <span class="index-num">03</span>
-              <h3>Household Accounts &amp; Protection Checklist</h3>
+              <h3>Built for the Whole Household</h3>
               <p>
-                Manage separate profiles for every family member under admin and member roles. Access is protected by 15-minute HS256 JWTs and rotating 7-day <code>HttpOnly</code> refresh tokens backed by SHA-256 hashes in PostgreSQL.
+                Create separate accounts for family members with clear admin and member access. Track credit freezes and identity-protection steps individually for every person in your home.
               </p>
             </div>
           </article>
@@ -294,26 +293,26 @@
           <article class="bento-card bento-wide">
             <div class="bento-body">
               <span class="index-num">04</span>
-              <h3>Multi-Source Breach Intelligence &amp; Reply Tracking</h3>
+              <h3>Breach Monitoring &amp; Follow-Up Tracking</h3>
               <p>
-                Monitor primary emails, aliases, usernames, names, phone numbers, and IPv4 addresses across XposedOrNot, LeakCheck, and Hudson Rock infostealer logs—plus Have I Been Pwned k-anonymity password checks that transmit only a 5-character SHA-1 prefix.
+                Watch primary emails, aliases, usernames, names, phone numbers, and IP addresses for exposure across trusted public breach databases, plus privacy-safe password checks that never send your actual password.
               </p>
               <p>
-                BrokerShield polls configured IMAP inboxes with read-only <code>BODY.PEEK[]</code> fetches so existing unread states remain intact, flags unlawful ID-copy demands, and drafts follow-up chasers when statutory response windows expire.
+                BrokerShield checks broker responses without marking your inbox messages as read, flags unreasonable ID requests, and helps draft polite legal follow-ups when response deadlines pass.
               </p>
             </div>
             <div class="bento-meta-row">
               <div>
-                <span class="meta-label">Account aliases</span>
-                <span class="meta-value">Up to 15 per profile</span>
+                <span class="meta-label">Email aliases</span>
+                <span class="meta-value">Up to 15 per account</span>
               </div>
               <div>
-                <span class="meta-label">Credit &amp; ID freezes</span>
-                <span class="meta-value">Per-account checklist</span>
+                <span class="meta-label">Protection checklist</span>
+                <span class="meta-value">Credit &amp; ID freezes</span>
               </div>
               <div>
-                <span class="meta-label">IMAP access</span>
-                <span class="meta-value">Non-destructive PEEK</span>
+                <span class="meta-label">Deadline tracking</span>
+                <span class="meta-value">Built-in follow-up drafts</span>
               </div>
             </div>
           </article>
@@ -326,29 +325,29 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How It Works</p>
-          <h2>From empty container to documented broker compliance in four steps.</h2>
+          <h2>Set it up once, then handle removals in four straightforward steps.</h2>
         </div>
 
         <ol class="steps-grid">
           <li class="step-card">
             <span class="step-index">01</span>
-            <h3>Deploy</h3>
-            <p>Copy <code>.env.homelab.example</code> to <code>~/.config/brokershield/.env</code>, generate an encryption key, and start PostgreSQL, the Hono API, and the Angular console with Docker Compose.</p>
+            <h3>Install</h3>
+            <p>Start BrokerShield on your home server, mini PC, NAS, or computer using Docker Compose with your own private config folder.</p>
           </li>
           <li class="step-card">
             <span class="step-index">02</span>
             <h3>Scan</h3>
-            <p>Create household profiles with privacy email aliases and run directory scans. BrokerShield separates direct opt-out requests from manual bot-protected portals and confirmed listings.</p>
+            <p>Add household profiles and privacy emails, then run broker scans to see confirmed listings, manual portals, and direct removal targets.</p>
           </li>
           <li class="step-card">
             <span class="step-index">03</span>
-            <h3>Enforce</h3>
-            <p>Preview jurisdiction-matched deletion letters, send via your SMTP provider or optional bundled mailserver, and keep full audit trails with statutory deadline timestamps.</p>
+            <h3>Request Removal</h3>
+            <p>Preview region-matched deletion letters, send them through your own email account, and keep a clean timeline of every deadline.</p>
           </li>
           <li class="step-card">
             <span class="step-index">04</span>
-            <h3>Monitor</h3>
-            <p>Track incoming broker replies read-only over IMAP, challenge excessive verification requests with rebuttal drafts, and run periodic breach and protection-plan reviews.</p>
+            <h3>Stay Ahead</h3>
+            <p>Track replies automatically, respond to stall tactics with drafted rebuttals, and periodically review breach checks and credit freezes.</p>
           </li>
         </ol>
       </div>
@@ -358,60 +357,52 @@
     <section class="section" id="privacy">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Privacy Model</p>
-          <h2>Explicit boundaries between local data and outbound checks.</h2>
-          <p class="section-lead">BrokerShield is designed for scrutiny. Here is exactly what never leaves your infrastructure and what makes outbound network calls when you trigger a scan.</p>
+          <p class="eyebrow">Privacy</p>
+          <h2>Clear lines between what stays private and what gets checked online.</h2>
+          <p class="section-lead">No guesswork—here is what stays solely on your hardware and which services are contacted when you run a search.</p>
         </div>
 
         <div class="privacy-split">
           <div class="privacy-panel">
-            <h3>Strictly Local / Zero Outbound</h3>
+            <h3>Always Stays on Your Device</h3>
             <ul class="clean-list">
               <li>
                 <strong>Sensitive government IDs</strong>
-                <span>SSN, passport, and government ID values are hashed with salted SHA-256 and never sent to external APIs.</span>
+                <span>SSN, passport, and government ID numbers are never stored in readable form and never sent to outside services.</span>
               </li>
               <li>
-                <strong>Local Check breach scanner</strong>
-                <span>Pasted dump text, street addresses, and dates of birth are matched exclusively in your browser memory.</span>
+                <strong>Offline breach text checker</strong>
+                <span>Pasted leak text, street addresses, and birth dates are matched strictly inside your own browser.</span>
               </li>
               <li>
-                <strong>SMTP &amp; IMAP credentials</strong>
-                <span>Stored inside PostgreSQL encrypted with AES-256-GCM using your host-managed <code>ENCRYPTION_KEY</code>.</span>
+                <strong>Your email account credentials</strong>
+                <span>Saved encrypted on your server so only your instance can use them to send requests and read replies.</span>
               </li>
               <li>
-                <strong>Session refresh tokens</strong>
-                <span>7-day tokens stored as SHA-256 hashes with single-use rotation and <code>HttpOnly; SameSite=Lax</code> cookies.</span>
-              </li>
-              <li>
-                <strong>Household database &amp; mail state</strong>
-                <span>Bound directly to <code>~/.config/brokershield</code> on your server for simple backups and clean ownership.</span>
+                <strong>Your household records</strong>
+                <span>Profiles, broker requests, notes, and protection checklists live inside your own server storage for easy backups.</span>
               </li>
             </ul>
           </div>
 
           <div class="privacy-panel">
-            <h3>Outbound Calls You Trigger</h3>
+            <h3>Only Queried When You Scan</h3>
             <ul class="clean-list">
               <li>
                 <strong>XposedOrNot</strong>
-                <span>Queries public breach records for email addresses when you run an online breach scan.</span>
+                <span>Checks public breach records for email addresses during online scans.</span>
               </li>
               <li>
                 <strong>LeakCheck</strong>
-                <span>Checks emails, aliases/usernames, names, phones, or IPv4 addresses against public breach metadata.</span>
+                <span>Looks up emails, aliases, names, phone numbers, or IP addresses in public breach metadata.</span>
               </li>
               <li>
                 <strong>Hudson Rock</strong>
-                <span>Looks up infostealer log exposure associated with monitored household identifiers.</span>
+                <span>Checks for infostealer exposure linked to monitored household accounts.</span>
               </li>
               <li>
-                <strong>Have I Been Pwned (k-anonymity)</strong>
-                <span>Sends only the first 5 characters of a SHA-1 password hash; prefix matching finishes locally.</span>
-              </li>
-              <li>
-                <strong>Broker directory &amp; JSON sync</strong>
-                <span>Fetches broker search URLs during active scans and optional updates from your configured <code>BROKERS_SYNC_URL</code>.</span>
+                <strong>Have I Been Pwned</strong>
+                <span>Runs privacy-safe password checks without sending your full password over the network.</span>
               </li>
             </ul>
           </div>
@@ -423,19 +414,19 @@
     <section class="section section-muted" id="deploy">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Self-Host</p>
-          <h2>Three Docker Compose modes, multi-arch images ready.</h2>
-          <p class="section-lead">GitHub Actions tests the Hono backend, builds the Angular 19 frontend, validates <code>docker-compose.yml</code>, and pushes <code>linux/amd64</code> &amp; <code>linux/arm64</code> images to GHCR.</p>
+          <p class="eyebrow">Get Started</p>
+          <h2>Run it privately with Docker in minutes.</h2>
+          <p class="section-lead">Choose whether to build locally, pull prebuilt images for home servers and Raspberry Pi, or include an optional mail server.</p>
         </div>
 
         <div class="deploy-shell">
           <div class="deploy-bar">
             <div class="tablist" role="tablist" aria-label="Deployment method">
               <button type="button" class="tab-btn" role="tab" id="tab-compose" aria-controls="panel-compose" aria-selected="true" data-mode="compose">Docker Compose</button>
-              <button type="button" class="tab-btn" role="tab" id="tab-ghcr" aria-controls="panel-ghcr" aria-selected="false" data-mode="ghcr">GHCR Prebuilt</button>
-              <button type="button" class="tab-btn" role="tab" id="tab-mail" aria-controls="panel-mail" aria-selected="false" data-mode="mail">With Mailserver</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-ghcr" aria-controls="panel-ghcr" aria-selected="false" data-mode="ghcr">Prebuilt Images</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-mail" aria-controls="panel-mail" aria-selected="false" data-mode="mail">With Mail Server</button>
             </div>
-            <button type="button" class="copy-btn" id="copy-command" aria-label="Copy deployment commands">
+            <button type="button" class="copy-btn" id="copy-command" aria-label="Copy setup commands">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -448,12 +439,9 @@
 <pre><code id="code-compose">mkdir -p ~/.config/brokershield
 cp .env.homelab.example ~/.config/brokershield/.env
 
-# Generate a 64-hex AES-256-GCM encryption key
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-
-# Set POSTGRES_PASSWORD and ENCRYPTION_KEY in ~/.config/brokershield/.env
+# Set POSTGRES_PASSWORD and a 64-hex ENCRYPTION_KEY in .env
 docker compose --env-file ~/.config/brokershield/.env up -d --build</code></pre>
-            <p class="panel-note">Builds backend and frontend locally, initializes PostgreSQL 16 from <code>backend/init.sql</code>, and serves the app at <code>http://localhost:8080</code>.</p>
+            <p class="panel-note">Starts BrokerShield locally at <code>http://localhost:8080</code> with your data saved in <code>~/.config/brokershield</code>.</p>
           </div>
 
           <div class="code-panel" role="tabpanel" id="panel-ghcr" aria-labelledby="tab-ghcr" hidden>
@@ -462,57 +450,17 @@ export BROKERSHIELD_FRONTEND_IMAGE=ghcr.io/arxalex/brokershield-frontend:latest
 
 docker compose --env-file ~/.config/brokershield/.env pull backend frontend
 docker compose --env-file ~/.config/brokershield/.env up -d --no-build</code></pre>
-            <p class="panel-note">Pulls multi-arch (<code>amd64</code> / <code>arm64</code>) images verified with build provenance attestations—ideal for Raspberry Pi, NAS, or low-power mini PCs.</p>
+            <p class="panel-note">Ready-to-run images for Intel, AMD, and ARM servers—no local build step needed.</p>
           </div>
 
           <div class="code-panel" role="tabpanel" id="panel-mail" aria-labelledby="tab-mail" hidden>
-<pre><code id="code-mail"># Set MAILSERVER_DOMAIN and MAILSERVER_HOSTNAME in ~/.config/brokershield/.env
+<pre><code id="code-mail"># Set MAILSERVER_DOMAIN and MAILSERVER_HOSTNAME in .env
 docker compose \
   --env-file ~/.config/brokershield/.env \
   --profile mailserver \
   up -d --build</code></pre>
-            <p class="panel-note">Adds a bundled <code>docker-mailserver</code> container exposing ports 25, 465, 587, and 993 for self-contained SMTP sending and IMAP reply tracking.</p>
+            <p class="panel-note">Optional self-contained mail server if you prefer not to connect an existing email provider.</p>
           </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="stack-table">
-            <caption class="sr-only">BrokerShield Home Lab technology stack and service architecture</caption>
-            <thead>
-              <tr>
-                <th scope="col">Service</th>
-                <th scope="col">Runtime &amp; Stack</th>
-                <th scope="col">Default Port</th>
-                <th scope="col">Role</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>frontend</code></td>
-                <td>Angular 19 SPA, nginx</td>
-                <td><code>8080 &rarr; 80</code></td>
-                <td>Lazy-loaded web console and static asset server</td>
-              </tr>
-              <tr>
-                <td><code>backend</code></td>
-                <td>Hono (TypeScript), Node.js 22</td>
-                <td><code>8000</code></td>
-                <td>REST API, JWT auth, SMTP/IMAP engine, breach scanner</td>
-              </tr>
-              <tr>
-                <td><code>postgres</code></td>
-                <td>PostgreSQL 16 Alpine</td>
-                <td>Internal network</td>
-                <td>Profiles, requests, encrypted mail config, hashed tokens</td>
-              </tr>
-              <tr>
-                <td><code>mailserver</code></td>
-                <td>docker-mailserver (optional profile)</td>
-                <td><code>25, 465, 587, 993</code></td>
-                <td>Self-hosted SMTP/IMAP relay when not using a provider</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -528,27 +476,27 @@ docker compose \
         <div class="faq-list">
           <details class="faq-item">
             <summary>Do sensitive IDs like SSN or passport numbers ever leave my server?</summary>
-            <p>No. SSN, passport, and government ID numbers are never stored in plaintext and never sent to external breach APIs. They are stored as salted SHA-256 hashes with masked display hints, and pasted breach dump checks run strictly in local browser memory.</p>
+            <p>No. Sensitive numbers like SSN, passport, or government IDs are never saved in readable form and never sent to external breach services. Offline checks against leaked text stay entirely inside your browser.</p>
           </details>
 
           <details class="faq-item">
             <summary>Which external services are contacted during online breach checks?</summary>
-            <p>Online lookups query XposedOrNot for email breaches, LeakCheck for emails, usernames, names, phones, and IPv4 addresses, Hudson Rock for infostealer exposure, and Have I Been Pwned k-anonymity using only the first 5 characters of a SHA-1 password hash.</p>
+            <p>When you run an online scan, BrokerShield checks public breach databases including XposedOrNot, LeakCheck, and Hudson Rock. Password checks use Have I Been Pwned privacy mode so your full password is never sent.</p>
           </details>
 
           <details class="faq-item">
             <summary>Do I have to host my own mail server to send opt-out emails?</summary>
-            <p>No. Provider mode works with standard SMTP and IMAP credentials from your existing email provider, encrypted at rest with AES-256-GCM. If you prefer full self-hosting, the optional <code>--profile mailserver</code> flag starts a bundled docker-mailserver container.</p>
+            <p>No. You can connect your regular email provider and keep those credentials encrypted on your own server. If you prefer running everything yourself, an optional mail server container is included.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How are BrokerShield containers built and distributed?</summary>
-            <p>GitHub Actions tests the Hono backend, builds the Angular 19 frontend, validates <code>docker-compose.yml</code>, and publishes multi-architecture <code>linux/amd64</code> and <code>linux/arm64</code> Docker images for both services to GitHub Container Registry (GHCR) with build provenance attestations.</p>
+            <summary>How do I install and update BrokerShield?</summary>
+            <p>BrokerShield runs with Docker Compose on Linux, macOS, Windows, home servers, or Raspberry Pi. Prebuilt multi-architecture images are published automatically through GitHub so updates are a single pull command.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How does IMAP reply tracking protect my inbox?</summary>
-            <p>BrokerShield fetches messages using read-only IMAP <code>BODY.PEEK[]</code> commands so unread flags and mailbox contents remain unaltered. Incoming broker replies are classified locally to flag confirmations, denials, or excessive ID demands.</p>
+            <summary>Will checking for broker replies alter my email inbox?</summary>
+            <p>No. BrokerShield reads replies in read-only mode, so your unread markers and existing messages are left untouched. Replies are grouped locally to highlight confirmations, denials, or unnecessary ID requests.</p>
           </details>
         </div>
       </div>
@@ -559,11 +507,11 @@ docker compose \
       <div class="container cta-inner">
         <div>
           <h2>Keep your family's privacy workflow on your own network.</h2>
-          <p>Everything is open to audit, packaged for Docker Compose, and documented cleanly for humans and AI search engines alike.</p>
+          <p>Free to run, easy to inspect, and built to stay out of the way while protecting your household.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="#deploy">View Compose Setup</a>
-          <a class="btn btn-ghost" href="llms-full.txt">Read Full Documentation</a>
+          <a class="btn btn-primary" href="#deploy">View Setup Guide</a>
+          <a class="btn btn-ghost" href="https://github.com/arxalex/BrokerShield" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
       </div>
     </section>
@@ -580,21 +528,20 @@ docker compose \
           </svg>
           <span class="brand-wordmark">BrokerShield</span>
         </a>
-        <p class="footer-note">Self-hosted data broker removal and breach monitoring. Built with Angular 19, Hono TypeScript, and PostgreSQL 16.</p>
+        <p class="footer-note">Self-hosted data broker removal and breach monitoring for your household.</p>
       </div>
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Product</h4>
-          <a href="#capabilities">Capabilities</a>
+          <h4>Explore</h4>
+          <a href="#capabilities">Features</a>
           <a href="#workflow">How It Works</a>
-          <a href="#privacy">Privacy Model</a>
-          <a href="#deploy">Self-Host</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#deploy">Get Started</a>
         </div>
         <div class="footer-col">
-          <h4>Discovery</h4>
+          <h4>Resources</h4>
           <a href="llms.txt">llms.txt</a>
-          <a href="llms-full.txt">llms-full.txt</a>
           <a href="sitemap.xml">sitemap.xml</a>
           <a href="robots.txt">robots.txt</a>
         </div>
@@ -602,7 +549,6 @@ docker compose \
           <h4>Project</h4>
           <a href="https://github.com/arxalex/BrokerShield" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://arxalex.com" target="_blank" rel="noopener noreferrer">arxalex.com</a>
-          <a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener noreferrer">f-ck_data_brokers</a>
         </div>
       </div>
     </div>

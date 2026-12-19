@@ -74,7 +74,7 @@ services:
     environment:
       PORT: "8000"
       DATABASE_URL: postgresql://${POSTGRES_USER:-brokershield}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-brokershield}
-      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"}
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY:?Set a 64-hex ENCRYPTION_KEY in ~/.config/brokershield/.env}"
       JWT_SECRET: ${JWT_SECRET:-}
       BROKERSHIELD_CONFIG_DIR: /config
       BROKERS_SYNC_URL: ${BROKERS_SYNC_URL:-}

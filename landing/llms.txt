@@ -25,4 +25,3 @@ BrokerShield runs inside Docker Compose on your own hardware or home lab. It hel
 
 - [arxalex.com](https://arxalex.com): Project author website.
 - [arxalex/BrokerShield](https://github.com/arxalex/BrokerShield): GitHub repository.
-- [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers): Original inspiration.
